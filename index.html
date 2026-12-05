@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101611">
+  <meta name="description" content="Applica nel browser la patch Incontri Visibili a una ROM Pokémon Black 2 .nds. La ROM resta sul tuo dispositivo.">
+  <title>Incontri Visibili — Patch ROM</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101611;--panel:#19221b;--panel2:#202c24;--line:#344438;--text:#f2f5ef;--muted:#aab8ab;--green:#b7f36b;--mint:#d7ffad;--red:#ff9c91;--amber:#ffd27b;--radius:22px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -15%,#2c5733 0,transparent 42%),var(--bg);color:var(--text);line-height:1.55}.wrap{max-width:980px;margin:auto;padding:28px 22px 56px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:62px}.brand{display:flex;gap:12px;align-items:center;font-weight:750;letter-spacing:.01em}.mark{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:#142015;font-size:23px}.badge{color:var(--muted);font-size:.82rem;border:1px solid var(--line);border-radius:999px;padding:7px 12px}.hero{max-width:730px;margin-bottom:32px}.eyebrow{color:var(--green);font-size:.8rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}.hero h1{font-size:clamp(2.5rem,7vw,5rem);line-height:.98;letter-spacing:-.06em;margin:16px 0}.hero p{color:var(--muted);font-size:1.1rem;max-width:640px;margin:0}.hero strong{color:var(--text)}.card{background:linear-gradient(145deg,#1c271f,#161e18);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,36px);box-shadow:0 20px 70px #0003}.drop{display:block;border:1.5px dashed #5c755f;border-radius:18px;padding:34px 20px;text-align:center;background:#111a14;cursor:pointer;transition:.18s}.drop:hover,.drop.drag{border-color:var(--green);background:#18251a}.upload-icon{font-size:29px;margin-bottom:7px}.drop b{display:block;font-size:1.07rem}.drop span{display:block;color:var(--muted);font-size:.9rem;margin-top:5px}.drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.selected{display:none;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;color:var(--muted);overflow-wrap:anywhere}.selected strong{color:var(--text)}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}.button{border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:800;background:var(--green);color:#152014;cursor:pointer;transition:transform .16s,opacity .16s}.button:hover:not(:disabled){transform:translateY(-1px);background:var(--mint)}.button:disabled{opacity:.45;cursor:not-allowed}.note{font-size:.85rem;color:var(--muted)}.progress-wrap{display:none;margin-top:22px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.84rem;margin-bottom:7px}.progress{height:8px;background:#0d130e;border-radius:20px;overflow:hidden}.progress i{display:block;width:0;height:100%;background:var(--green);border-radius:20px;transition:width .2s}.status{display:none;margin-top:18px;border-radius:13px;padding:13px 15px}.status.error{display:block;background:#381e1b;color:#ffd2cc;border:1px solid #774037}.status.success{display:block;background:#1a3020;color:#d9ffdb;border:1px solid #426b46}.result{display:none;margin-top:22px;border-top:1px solid var(--line);padding-top:22px}.result h2{margin:0 0 12px;font-size:1.15rem}.hashes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.hash{background:#111914;border:1px solid #2d3b30;border-radius:12px;padding:12px}.hash label{display:block;color:var(--muted);font-size:.77rem;text-transform:uppercase;letter-spacing:.08em}.hash code{display:block;overflow-wrap:anywhere;font-size:.81rem;margin-top:4px;color:#e0efde}.download{display:inline-block;margin-top:16px;text-decoration:none}.section{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.info{padding:18px;background:#151e17;border:1px solid #28372c;border-radius:16px}.info b{display:block;margin-bottom:5px}.info p{margin:0;color:var(--muted);font-size:.88rem}.footnote{color:var(--muted);font-size:.84rem;margin:14px 0 0}.footnote strong{color:var(--text)}footer{margin-top:32px;color:#839187;font-size:.82rem;text-align:center}a{color:var(--green)}@media(max-width:660px){.top{margin-bottom:46px}.section{grid-template-columns:1fr}.badge{display:none}.actions .button{width:100%}.wrap{padding-inline:16px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="mark" aria-hidden="true">✦</div><span>Pokémon Boundless · ITA</span></div>
+      <span class="badge">Patch BPS · elaborazione locale</span>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">Patch fan-made · Incontri Visibili</div>
+      <h1>Rendi visibili<br>gli incontri.</h1>
+      <p>Seleziona la tua ROM <strong>Pokémon Black 2 (.nds)</strong> e applica la patch italiana. Il file viene elaborato interamente nel browser: <strong>la ROM non viene caricata né inviata a un server.</strong></p>
+    </section>
+    <section class="card" aria-label="Applica la patch">
+      <label class="drop" id="dropzone" for="rom">
+        <input id="rom" type="file" accept=".nds,application/octet-stream">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <b>Trascina qui la ROM .nds</b>
+        <span>oppure fai clic per scegliere un file dal dispositivo</span>
+      </label>
+      <div class="selected" id="selected" aria-live="polite"></div>
+      <div class="actions">
+        <button class="button" id="patchBtn" type="button" disabled>Verifica e applica la patch</button>
+        <span class="note">Accettiamo file .nds fino a 512 MiB.</span>
+      </div>
+      <div class="progress-wrap" id="progressWrap" aria-live="polite">
+        <div class="progress-label"><span id="progressText">Preparazione…</span><span id="progressPercent">0%</span></div>
+        <div class="progress"><i id="progressBar"></i></div>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <section class="result" id="result">
+        <h2>Impronte del file</h2>
+        <div id="hashes"></div>
+        <a class="button download" id="download" href="#" download>Scarica ROM patchata</a>
+        <p class="footnote"><strong>Nota sugli hash:</strong> CRC32 è verificato rispetto ai valori incorporati nella patch BPS (ROM sorgente e risultato). MD5 e SHA-1 vengono calcolati e mostrati come impronte; la patch non contiene valori di riferimento MD5/SHA-1 con cui confrontarli.</p>
+      </section>
+    </section>
+    <section class="section" aria-label="Come funziona">
+      <div class="info"><b>01 · Scegli la ROM originale</b><p>La patch richiede la ROM sorgente esatta. Se dimensione o CRC32 non corrispondono, l'applicazione si interrompe.</p></div>
+      <div class="info"><b>02 · Controlli d'integrità</b><p>Verifichiamo la patch BPS e i CRC32 di sorgente e risultato. Calcoliamo anche MD5 e SHA-1 per consultazione.</p></div>
+      <div class="info"><b>03 · Scarica il risultato</b><p>Il file patchato viene creato sul tuo dispositivo. Nessun caricamento della ROM e nessuna conservazione lato server.</p></div>
+    </section>
+    <p class="footnote">Usa una copia di backup della ROM che possiedi legalmente. Questa pagina distribuisce la patch, non una ROM.</p>
+    <footer>La ROM rimane sul tuo dispositivo · Patcher BPS eseguito nel browser</footer>
+  </main>
+<script>
+(() => {
+  'use strict';
+  const PATCH_FILE = 'Boundless_Black_2_v1_0_9_IT_-_Spawns_Visibili.bps';
+  const MAX_ROM_SIZE = 512 * 1024 * 1024;
+  const $ = id => document.getElementById(id);
+  const input = $('rom'), dropzone = $('dropzone'), button = $('patchBtn');
+  let selectedRom = null, resultUrl = null;
+
+  function setStatus(message, kind='error') { const el=$('status'); el.textContent=message; el.className='status '+kind; }
+  function clearStatus() { const el=$('status'); el.textContent=''; el.className='status'; }
+  function progress(message, value) { $('progressWrap').style.display='block'; $('progressText').textContent=message; $('progressPercent').textContent=Math.round(value)+'%'; $('progressBar').style.width=value+'%'; }
+  function crc32(bytes) {
+    let c=0xffffffff;
+    for (let i=0;i<bytes.length;i++) { c^=bytes[i]; for(let j=0;j<8;j++) c=(c>>>1)^((c&1)?0xedb88320:0); }
+    return (c^0xffffffff)>>>0;
+  }
+  function hex32(n) { return (n>>>0).toString(16).padStart(8,'0').toUpperCase(); }
+  function readU32(view, offset) { return view.getUint32(offset, true); }
+  function varint(bytes, state, limit) {
+    let data=0, shift=1, count=0;
+    for (;;) {
+      if (state.i>=limit || count++>9) throw new Error('Patch BPS non valida: valore codificato incompleto o troppo grande.');
+      const x=bytes[state.i++];
+      data += (x&0x7f)*shift;
+      if (!Number.isSafeInteger(data)) throw new Error('Patch BPS non valida: dimensione fuori intervallo.');
+      if (x&0x80) return data;
+      shift *= 128;
+      data += shift;
+      if (!Number.isSafeInteger(data)) throw new Error('Patch BPS non valida: dimensione fuori intervallo.');
+    }
+  }
+  function signedOffset(bytes,state,limit) { const n=varint(bytes,state,limit); const magnitude=Math.floor(n/2); return (n&1)?-magnitude:magnitude; }
+  function applyBps(source, patch) {
+    if(patch.length<16 || patch[0]!==66 || patch[1]!==80 || patch[2]!==83 || patch[3]!==49) throw new Error('Il file della patch non è una patch BPS valida.');
+    const view=new DataView(patch.buffer,patch.byteOffset,patch.byteLength), end=patch.length-12;
+    const patchExpected=readU32(view,patch.length-4), patchActual=crc32(patch.subarray(0,patch.length-4));
+    if(patchActual!==patchExpected) throw new Error(`CRC32 della patch non valido (atteso ${hex32(patchExpected)}, trovato ${hex32(patchActual)}).`);
+    const state={i:4}, sourceSize=varint(patch,state,end), targetSize=varint(patch,state,end), metadataSize=varint(patch,state,end);
+    if(sourceSize!==source.length) throw new Error(`Dimensione ROM non compatibile: la patch richiede ${sourceSize.toLocaleString('it-IT')} byte, il file selezionato ne contiene ${source.length.toLocaleString('it-IT')}.`);
+    if(targetSize>MAX_ROM_SIZE) throw new Error('La dimensione del risultato supera il limite supportato di 512 MiB.');
+    if(metadataSize>end-state.i) throw new Error('Patch BPS non valida: metadati incompleti.');
+    state.i+=metadataSize;
+    const sourceExpected=readU32(view,patch.length-12), targetExpected=readU32(view,patch.length-8), sourceActual=crc32(source);
+    if(sourceActual!==sourceExpected) throw new Error(`CRC32 della ROM sorgente non compatibile (atteso ${hex32(sourceExpected)}, trovato ${hex32(sourceActual)}). Controlla versione e regione della ROM.`);
+    const target=new Uint8Array(targetSize); let out=0, sourceRelative=0, targetRelative=0;
+    while(out<targetSize) {
+      const action=varint(patch,state,end), mode=action&3, length=Math.floor(action/4)+1;
+      if(length>targetSize-out) throw new Error('Patch BPS non valida: un’azione supera la dimensione del risultato.');
+      if(mode===0) {
+        if(out+length>source.length) throw new Error('Patch BPS non valida: lettura sorgente fuori dai limiti.');
+        target.set(source.subarray(out,out+length),out); out+=length;
+      } else if(mode===1) {
+        if(length>end-state.i) throw new Error('Patch BPS non valida: dati letterali incompleti.');
+        target.set(patch.subarray(state.i,state.i+length),out); state.i+=length; out+=length;
+      } else if(mode===2) {
+        sourceRelative+=signedOffset(patch,state,end);
+        if(sourceRelative<0 || sourceRelative+length>source.length) throw new Error('Patch BPS non valida: copia sorgente fuori dai limiti.');
+        target.set(source.subarray(sourceRelative,sourceRelative+length),out); sourceRelative+=length; out+=length;
+      } else {
+        targetRelative+=signedOffset(patch,state,end);
+        if(targetRelative<0 || targetRelative>=out) throw new Error('Patch BPS non valida: copia risultato non valida.');
+        for(let n=0;n<length;n++) { if(targetRelative>=out) throw new Error('Patch BPS non valida: copia risultato non disponibile.'); target[out++]=target[targetRelative++]; }
+      }
+    }
+    if(state.i!==end) throw new Error('Patch BPS non valida: dati extra o flusso troncato.');
+    const targetActual=crc32(target);
+    if(targetActual!==targetExpected) throw new Error(`CRC32 del risultato non valido (atteso ${hex32(targetExpected)}, ottenuto ${hex32(targetActual)}).`);
+    return {target,sourceCrc:sourceExpected,targetCrc:targetExpected};
+  }
+  function md5(bytes) {
+    const K=new Uint32Array(64); for(let i=0;i<64;i++) K[i]=Math.floor(Math.abs(Math.sin(i+1))*4294967296)>>>0;
+    const shifts=[7,12,17,22,5,9,14,20,4,11,16,23,6,10,15,21], bitLen=bytes.length*8, paddedLen=((bytes.length+9+63)>>6)<<6;
+    const data=new Uint8Array(paddedLen);data.set(bytes);data[bytes.length]=0x80;const dv=new DataView(data.buffer);dv.setUint32(paddedLen-8,bitLen>>>0,true);dv.setUint32(paddedLen-4,Math.floor(bitLen/4294967296),true);
+    let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+    for(let offset=0;offset<paddedLen;offset+=64){const M=new Uint32Array(16);for(let i=0;i<16;i++)M[i]=dv.getUint32(offset+i*4,true);let A=a0,B=b0,C=c0,D=d0;
+      for(let i=0;i<64;i++){let F,g,s;if(i<16){F=(B&C)|(~B&D);g=i;s=shifts[i%4];}else if(i<32){F=(D&B)|(~D&C);g=(5*i+1)%16;s=shifts[4+i%4];}else if(i<48){F=B^C^D;g=(3*i+5)%16;s=shifts[8+i%4];}else{F=C^(B|~D);g=(7*i)%16;s=shifts[12+i%4];}const sum=(A+F+K[i]+M[g])>>>0;const rot=((sum<<s)|(sum>>>(32-s)))>>>0;A=D;D=C;C=B;B=(B+rot)>>>0;}
+      a0=(a0+A)>>>0;b0=(b0+B)>>>0;c0=(c0+C)>>>0;d0=(d0+D)>>>0;
+    }
+    const out=new Uint8Array(16),ov=new DataView(out.buffer);[a0,b0,c0,d0].forEach((v,i)=>ov.setUint32(i*4,v,true));return [...out].map(x=>x.toString(16).padStart(2,'0')).join('');
+  }
+  async function fingerprints(bytes, prefix, onProgress) {
+    onProgress(prefix+'calcolo CRC32…'); const crc=hex32(crc32(bytes));
+    onProgress(prefix+'calcolo MD5…'); const md=md5(bytes);
+    onProgress(prefix+'calcolo SHA-1…'); const digest=await crypto.subtle.digest('SHA-1',bytes);const sha=[...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    return {crc,md,sha};
+  }
+  function renderHashes(source,target) {
+    const row=(title,h)=>`<h3 style="font-size:.95rem;margin:16px 0 8px">${title}</h3><div class="hashes"><div class="hash"><label>CRC32 · verificato</label><code>${h.crc}</code></div><div class="hash"><label>MD5 · impronta</label><code>${h.md}</code></div><div class="hash"><label>SHA-1 · impronta</label><code>${h.sha}</code></div></div>`;
+    $('hashes').innerHTML=row('ROM sorgente',source)+row('ROM patchata',target);
+  }
+  async function choose(file) {
+    clearStatus(); $('result').style.display='none'; if(resultUrl){URL.revokeObjectURL(resultUrl);resultUrl=null;}
+    selectedRom=null;button.disabled=true;
+    if(!file)return;
+    if(!file.name.toLowerCase().endsWith('.nds')){setStatus('Seleziona un file con estensione .nds.');return;}
+    if(file.size===0 || file.size>MAX_ROM_SIZE){setStatus('Il file è vuoto oppure supera il limite di 512 MiB.');return;}
+    selectedRom=file; $('selected').style.display='block'; $('selected').innerHTML=`File selezionato: <strong>${escapeHtml(file.name)}</strong> · ${(file.size/1048576).toFixed(1)} MiB`;button.disabled=false;
+  }
+  function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  input.addEventListener('change',()=>choose(input.files[0]));
+  for(const name of ['dragenter','dragover']) dropzone.addEventListener(name,e=>{e.preventDefault();dropzone.classList.add('drag');});
+  for(const name of ['dragleave','drop']) dropzone.addEventListener(name,e=>{e.preventDefault();dropzone.classList.remove('drag');});
+  dropzone.addEventListener('drop',e=>choose(e.dataTransfer.files[0]));
+  button.addEventListener('click',async()=>{
+    if(!selectedRom)return;button.disabled=true;clearStatus();$('result').style.display='none';
+    try {
+      progress('Lettura ROM…',2); const source=new Uint8Array(await selectedRom.arrayBuffer());
+      progress('Caricamento patch BPS…',8); const response=await fetch(new URL(encodeURIComponent(PATCH_FILE),document.baseURI),{cache:'no-store'});if(!response.ok)throw new Error(`Non riesco a caricare la patch (${response.status}). Riprova più tardi.`);
+      const patch=new Uint8Array(await response.arrayBuffer());
+      progress('Verifica ROM e patch BPS…',14); await new Promise(r=>setTimeout(r,0));
+      const patched=applyBps(source,patch);
+      const sourceHashes=await fingerprints(source,'ROM originale · ',msg=>progress(msg,35));
+      const targetHashes=await fingerprints(patched.target,'ROM patchata · ',msg=>progress(msg,72));
+      renderHashes(sourceHashes,targetHashes);
+      resultUrl=URL.createObjectURL(new Blob([patched.target],{type:'application/octet-stream'}));
+      const base=selectedRom.name.replace(/\.nds$/i,'');$('download').href=resultUrl;$('download').download=base+'_IncontriVisibili.nds';
+      $('result').style.display='block';progress('Completato: ROM verificata e patchata.',100);setStatus(`Patch applicata correttamente. CRC32 sorgente ${hex32(patched.sourceCrc)} e CRC32 risultato ${hex32(patched.targetCrc)} verificati.`, 'success');
+      $('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+    } catch(err) { $('progressWrap').style.display='none';setStatus(err instanceof Error?err.message:'Errore imprevisto durante l’applicazione della patch.'); }
+    finally {button.disabled=!selectedRom;}
+  });
+})();
+</script>
+</body>
+</html>
