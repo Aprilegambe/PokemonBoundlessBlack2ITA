@@ -9,93 +9,101 @@
   <title>Incontri Visibili — Patch ROM</title>
   <style>
     :root{color-scheme:dark;--bg:#080b10;--panel:#111820;--panel2:#17232e;--line:#263b4a;--text:#f1f8fc;--muted:#a9bac5;--electric:#00d9ff;--blue:#278dff;--glow:#00d9ff35;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -15%,#12354b 0,transparent 48%),radial-gradient(ellipse at 5% 40%,#101d2a 0,transparent 45%),var(--bg);color:var(--text);line-height:1.55}.wrap{max-width:1000px;margin:auto;padding:28px 22px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:38px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em}.brand img{width:44px;height:44px;object-fit:contain;border-radius:12px;border:1px solid #00d9ff55;background:#0d151d;box-shadow:0 0 20px var(--glow)}.badge,.version{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--muted);font-size:.82rem}.hero{display:grid;grid-template-columns:1fr minmax(210px,320px);gap:30px;align-items:center;margin-bottom:28px}.eyebrow{color:var(--electric);font-size:.8rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}h1{font-size:clamp(2.6rem,7vw,5rem);line-height:.98;letter-spacing:-.055em;margin:12px 0 18px;text-shadow:0 0 28px #00d9ff22}.hero p,.muted{color:var(--muted)}.hero-image{width:100%;height:230px;object-fit:contain;border-radius:18px;border:1px solid #263b4a;background:linear-gradient(145deg,#111820,#0a1016);padding:10px}.card{background:linear-gradient(145deg,#141e27,#0d131a);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 20px 60px #0008,0 0 28px #00d9ff0a}.notice{border:1px solid #12617a;background:#0d202b;border-radius:15px;padding:16px 18px;margin-bottom:18px}.notice b{color:var(--electric)}.notice p{margin:6px 0 12px;color:var(--muted)}.resource-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.resource-link,.version{display:inline-flex;align-items:center;gap:8px;min-height:42px;border:1px solid #31566a;border-radius:11px;background:#14232e;color:#e3f7ff;padding:9px 12px;font-weight:700;text-decoration:none}.resource-link:hover{border-color:var(--electric);background:#173343;color:#fff;box-shadow:0 0 16px #00d9ff20}.discord-link{border-color:#5364b5;background:#202842}.version{background:#10232b;color:var(--electric);border-color:#087a91;font-weight:800}.drop{position:relative;min-height:160px;border:1px dashed #3c6477;border-radius:16px;background:#ffffff04;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;color:var(--muted);transition:.2s}.drop:hover,.drop.drag{border-color:var(--electric);background:#00d9ff0c;box-shadow:inset 0 0 24px #00d9ff0a}.drop b{color:var(--text)}.drop input{position:absolute;width:1px;height:1px;opacity:0}.upload-icon{font-size:30px;color:var(--electric)}.selected{display:none;margin-top:12px;color:var(--muted);overflow-wrap:anywhere}.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}.button{border:1px solid #7beaff;border-radius:12px;background:linear-gradient(110deg,var(--electric),#67bcff);color:#071019;padding:13px 18px;font:inherit;font-weight:850;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 18px #00d9ff22}.button:hover{filter:brightness(1.12);box-shadow:0 0 24px #00d9ff48}.button:disabled{opacity:.45;cursor:not-allowed}.note,.footnote{font-size:.85rem;color:var(--muted)}.progress-wrap{display:none;margin-top:20px}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:.88rem;margin-bottom:8px}.progress{height:8px;background:#080b10;border-radius:9px;overflow:hidden}.progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--electric));transition:width .2s}.status{min-height:1.5em;margin-top:12px;color:#ff9c91}.status.success{color:#75edbb}.result{display:none;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.result h2{margin-top:0}.section{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.info{border:1px solid var(--line);background:#ffffff04;border-radius:16px;padding:17px}.info p{color:var(--muted);font-size:.9rem;margin-bottom:0}.footnote{text-align:center;margin-top:28px}.credits{position:fixed;right:18px;bottom:12px;color:var(--muted);font-size:.78rem;pointer-events:none}@media(max-width:680px){.wrap{padding:20px 16px 48px}.top{align-items:flex-start;flex-direction:column;margin-bottom:30px}.hero{grid-template-columns:1fr;gap:14px}.hero-image{height:185px;grid-row:1}.section{grid-template-columns:1fr}.card{padding:17px}}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% -15%,#12354b 0,transparent 48%),radial-gradient(ellipse at 5% 40%,#101d2a 0,transparent 45%),var(--bg);color:var(--text)}
   </style>
 </head>
 <body>
   <main class="wrap">
-    <header class="top"><div class="brand"><img src="Emblema%20Neogotico%20di%20Zekrom%20e%20Reshiram.png?v=2" alt="Emblema di Zekrom e Reshiram"><span>Pokémon Boundless · ITA</span></div><span class="badge">Patch BPS · elaborazione locale</span></header>
-    <section class="hero"><div><div class="eyebrow">Patch fan-made · Incontri Visibili</div><h1>Rendi visibili<br>gli incontri.</h1><p>Applica la patch alla tua ROM <strong>Pokémon Black 2 italiana (.nds)</strong>. L’elaborazione avviene interamente nel browser: la ROM non viene caricata né inviata a un server.</p></div><img class="hero-image" src="Artwork%20Pok%C3%A9mon%20Boundless%20Black%202%20ITA.png?v=2" alt="Artwork Pokémon Boundless Black 2 ITA" width="320" height="220" onerror="this.onerror=null;this.src='Emblema%20Neogotico%20di%20Zekrom%20e%20Reshiram.png?v=2';this.alt='Emblema di Zekrom e Reshiram'" loading="eager"></section>
+    <header class="top"><div class="brand"><img src="Emblema%20Neogotico%20di%20Zekrom%20e%20Reshiram.png?v=2" alt="Emblema di Zekrom e Reshiram"><span>Pokémon Boundless · ITA</span></div><span class="header-state">Patcher online</span></header>
+    <section class="hero"><div><div class="eyebrow">Patch fan-made · Incontri Visibili</div><h1>Rendi visibili<br>gli incontri.</h1><p>Applica la patch alla tua ROM <strong>Pokémon Black 2 italiana</strong> direttamente nel browser.</p></div></section>
     <section class="card" aria-label="Applica la patch">
-      <aside class="notice"><b>Prima di iniziare</b><p>Ti serve una copia legale della ROM originale di Pokémon Black 2 e la <strong>traduzione italiana già applicata</strong>. Solo dopo aver ottenuto la ROM tradotta, selezionala qui sotto per applicare Incontri Visibili.</p><div class="resource-links">
+      <aside class="notice"><b>Prima di iniziare</b><p>Ti serve una copia legale della ROM originale di Pokémon Black 2 e la <strong>traduzione italiana già applicata</strong>. Solo dopo aver ottenuto la ROM compatibile puoi applicare questa patch.</p>
         <a class="resource-link discord-link" href="https://discord.gg/JYKY7u5QdQ" target="_blank" rel="noopener noreferrer">Unisciti al Discord</a>
         <a class="resource-link" href="https://dowflamingow.github.io/bb2-patch/it/" target="_blank" rel="noopener noreferrer">Pagina traduzione italiana</a>
-        <a class="resource-link" href="https://www.reddit.com/r/PkmnBoundlessBlack2/comments/1y8s7gt/romhack_author_gave_me_the_ok_to_share/" target="_blank" rel="noopener noreferrer">Giochi in inglese e vuoi la patch? Clicca qui</a>
+        <a class="resource-link" href="https://www.reddit.com/r/PkmnBoundlessBlack2/comments/1y8s7gt/romhack_author_gave_me_the_ok_to_share/" target="_blank" rel="noopener noreferrer">Giochi in inglese autorizzati</a>
         <span class="version" aria-label="Versione attuale della patch">Patch v1.0.9</span>
-      </div></aside>
-      <label class="drop" id="dropzone" for="rom"><input id="rom" type="file" accept=".nds,application/octet-stream"><span class="upload-icon" aria-hidden="true">⚡</span><b>Trascina qui la ROM italiana .nds</b><span>oppure fai clic per sceglierla dal dispositivo</span></label>
-      <div class="selected" id="selected" aria-live="polite"></div><div class="actions"><button class="button" id="patchBtn" type="button" disabled>Verifica e applica la patch</button><span class="note">Accettiamo file .nds fino a 512 MiB.</span></div>
-      <div class="progress-wrap" id="progressWrap" aria-live="polite"><div class="progress-label"><span id="progressText">Preparazione…</span><span id="progressPercent">0%</span></div><div class="progress"><i id="progressBar"></i></div></div><div class="status" id="status" role="status" aria-live="polite"></div>
+      </aside>
+      <label class="drop" id="dropzone" for="rom"><input id="rom" type="file" accept=".nds,application/octet-stream"><span class="upload-icon" aria-hidden="true">⚡</span><b>Trascina qui la ROM italiana</b><span>oppure seleziona il file .nds</span></label>
+      <div class="selected" id="selected" aria-live="polite"></div>
+      <div class="actions">
+        <button class="button" id="patchBtn" type="button" disabled>Verifica e applica la patch</button>
+        <span class="status" id="status" aria-live="polite"></span>
+      </div>
+      <div class="manual-patch">
+        <span>Vuoi scaricare la patch manualmente?</span>
+        <a class="resource-link" href="BoundlessBlack2ITA%20v1.0.9%20IncontriVisibili.bps" download="BoundlessBlack2ITA v1.0.9 IncontriVisibili.bps">Scarica la patch BPS</a>
+      </div>
+      <div class="progress-wrap" id="progressWrap" aria-live="polite"><div class="progress-label"><span id="progressText">Preparazione…</span><span id="progressPercent">0%</span></div><div class="progress"><span id="progressBar"></span></div></div>
       <section class="result" id="result"><h2>Patch completata</h2><p>La ROM è stata verificata e patchata sul tuo dispositivo.</p><a class="button" id="download" href="#" download>Scarica ROM patchata</a></section>
     </section>
-    <section class="section" aria-label="Come funziona"><div class="info"><b>01 · Prepara la ROM italiana</b><p>Applica prima la traduzione italiana alla ROM originale di Pokémon Black 2. Questa pagina applica una patch successiva e non include né distribuisce ROM o traduzione.</p></div><div class="info"><b>02 · Verifica e applica</b><p>Il patcher controlla l’integrità della patch BPS e il CRC32 della ROM sorgente e del risultato.</p></div><div class="info"><b>03 · Scarica il risultato</b><p>La ROM patchata viene creata sul tuo dispositivo. Nessun file viene conservato sul server.</p></div></section>
-    <p class="footnote">Boundless Black 2 è un hack di <strong>Magickappy</strong>. Traduzione italiana: <strong>Farii</strong>. Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company. Questa pagina è gratuita e non contiene alcuna ROM.</p><footer class="footnote">La ROM rimane sul tuo dispositivo · Elaborazione in background per mantenere la pagina reattiva</footer>
+    <section class="section" aria-label="Come funziona"><div class="info"><b>01 · Prepara la ROM italiana</b><p>Applica prima la traduzione italiana alla ROM originale di Pokémon Black 2. Questa patch modifica solo una ROM che ha già quella traduzione.</p></div></section>
+    <p class="footnote">Boundless Black 2 è un hack di <strong>Magickappy</strong>. Traduzione italiana: <strong>Farii</strong>. Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company.</p>
   </main><div class="credits">By Mancussso</div>
-<script>
-(() => {
-  'use strict';
-  const PATCH_FILE = 'BoundlessBlack2ITA v1.0.9 IncontriVisibili.bps';
-  const MAX_ROM_SIZE = 512 * 1024 * 1024;
-  const $ = id => document.getElementById(id);
-  const input = $('rom'), dropzone = $('dropzone'), button = $('patchBtn');
-  let selectedRom = null, resultUrl = null;
-  const table = new Uint32Array(256);
-  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); table[n] = c >>> 0; }
-  function crc32(bytes) { let c = 0xffffffff; for (let i = 0; i < bytes.length; i++) c = table[(c ^ bytes[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
-  function readVarint(bytes, state, limit) { let data = 0, shift = 1; for (let count = 0; count < 10; count++) { if (state.i >= limit) throw Error('Patch BPS non valida o incompleta.'); const x = bytes[state.i++]; data += (x & 127) * shift; if (!Number.isSafeInteger(data)) throw Error('Valore BPS fuori intervallo.'); if (x & 128) return data; shift *= 128; data += shift; } throw Error('Valore BPS non valido.'); }
-  function readSigned(bytes, state, limit) { const n = readVarint(bytes, state, limit), magnitude = Math.floor(n / 2); return (n & 1) ? -magnitude : magnitude; }
-  function applyBps(source, patch) {
-    if (patch.length < 16 || patch[0] !== 66 || patch[1] !== 80 || patch[2] !== 83 || patch[3] !== 49) throw Error('Il file scaricato non è una patch BPS valida.');
-    const view = new DataView(patch.buffer, patch.byteOffset, patch.byteLength), end = patch.length - 12;
-    const expectedSource = view.getUint32(patch.length - 12, true), expectedTarget = view.getUint32(patch.length - 8, true), expectedPatch = view.getUint32(patch.length - 4, true);
-    if (crc32(patch.subarray(0, patch.length - 4)) !== expectedPatch) throw Error('CRC32 della patch BPS non valido.');
-    const state = { i: 4 }, sourceSize = readVarint(patch, state, end), targetSize = readVarint(patch, state, end), metadataSize = readVarint(patch, state, end);
-    if (sourceSize !== source.length) throw Error('ROM non compatibile: applica prima la traduzione italiana e verifica la versione di Pokémon Black 2.');
-    if (crc32(source) !== expectedSource) throw Error('CRC32 della ROM non compatibile con questa patch. Verifica la versione e la traduzione italiana.');
-    if (targetSize > MAX_ROM_SIZE || state.i + metadataSize > end) throw Error('Dimensione o metadati BPS non validi.');
-    state.i += metadataSize;
-    const target = new Uint8Array(targetSize); let out = 0, sourceRelative = 0, targetRelative = 0;
-    while (out < targetSize) {
-      if (state.i >= end) throw Error('Patch BPS incompleta.');
-      const action = readVarint(patch, state, end), mode = action & 3, length = Math.floor(action / 4) + 1;
-      if (length > targetSize - out) throw Error('Azione BPS oltre la dimensione prevista.');
-      if (mode === 0) { if (out + length > source.length) throw Error('Lettura ROM sorgente oltre i limiti.'); target.set(source.subarray(out, out + length), out); out += length; }
-      else if (mode === 1) { if (state.i + length > end) throw Error('Dati letterali BPS incompleti.'); target.set(patch.subarray(state.i, state.i + length), out); state.i += length; out += length; }
-      else if (mode === 2) { sourceRelative += readSigned(patch, state, end); if (sourceRelative < 0 || sourceRelative + length > source.length) throw Error('Copia BPS fuori dai limiti della ROM.'); target.set(source.subarray(sourceRelative, sourceRelative + length), out); sourceRelative += length; out += length; }
-      else { targetRelative += readSigned(patch, state, end); if (targetRelative < 0 || targetRelative >= out) throw Error('Copia BPS non valida.'); for (let i = 0; i < length; i++) { if (targetRelative >= out) throw Error('Copia BPS non valida.'); target[out++] = target[targetRelative++]; } }
+  <script>
+  (() => {
+    'use strict';
+    const PATCH_FILE = 'BoundlessBlack2ITA v1.0.9 IncontriVisibili.bps';
+    const MAX_ROM_SIZE = 512 * 1024 * 1024;
+    const $ = id => document.getElementById(id);
+    const input = $('rom'), dropzone = $('dropzone'), button = $('patchBtn');
+    let selectedRom = null, resultUrl = null;
+    const table = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1); table[n] = c >>> 0; }
+    function crc32(bytes) { let c = 0xffffffff; for (let i = 0; i < bytes.length; i++) c = table[(c ^ bytes[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; }
+    function readVarint(bytes, state, limit) { let data = 0, shift = 1; for (let count = 0; count < 10; count++) { if (state.i >= limit) throw Error('Patch BPS non valida o incompleta.'); const x = bytes[state.i++]; data += (x & 127) * shift; if (x < 128) return data; shift *= 128; data += shift; } throw Error('Numero varint BPS troppo grande.'); }
+    function readSigned(bytes, state, limit) { const n = readVarint(bytes, state, limit), magnitude = Math.floor(n / 2); return (n & 1) ? -magnitude : magnitude; }
+    function applyBps(source, patch) {
+      if (patch.length < 16 || patch[0] !== 66 || patch[1] !== 80 || patch[2] !== 83 || patch[3] !== 49) throw Error('Il file scaricato non è una patch BPS valida.');
+      const view = new DataView(patch.buffer, patch.byteOffset, patch.byteLength), end = patch.length - 12;
+      const expectedSource = view.getUint32(patch.length - 12, true), expectedTarget = view.getUint32(patch.length - 8, true), expectedPatch = view.getUint32(patch.length - 4, true);
+      if (crc32(patch.subarray(0, patch.length - 4)) !== expectedPatch) throw Error('CRC32 della patch BPS non valido.');
+      const state = { i: 4 }, sourceSize = readVarint(patch, state, end), targetSize = readVarint(patch, state, end), metadataSize = readVarint(patch, state, end);
+      if (sourceSize !== source.length) throw Error('ROM non compatibile: applica prima la traduzione italiana e verifica la versione di Pokémon Black 2.');
+      if (crc32(source) !== expectedSource) throw Error('CRC32 della ROM non compatibile con questa patch. Verifica la versione e la traduzione italiana.');
+      if (targetSize > MAX_ROM_SIZE || state.i + metadataSize > end) throw Error('Dimensione o metadati BPS non validi.');
+      state.i += metadataSize;
+      const target = new Uint8Array(targetSize); let out = 0, sourceRelative = 0, targetRelative = 0;
+      while (out < targetSize) {
+        if (state.i >= end) throw Error('Patch BPS incompleta.');
+        const action = readVarint(patch, state, end), mode = action & 3, length = Math.floor(action / 4) + 1;
+        if (length > targetSize - out) throw Error('Azione BPS oltre la dimensione prevista.');
+        if (mode === 0) { if (out + length > source.length) throw Error('Lettura ROM sorgente oltre i limiti.'); target.set(source.subarray(out, out + length), out); out += length; }
+        else if (mode === 1) { if (state.i + length > end) throw Error('Dati letterali BPS incompleti.'); target.set(patch.subarray(state.i, state.i + length), out); state.i += length; out += length; }
+        else if (mode === 2) { sourceRelative += readSigned(patch, state, end); if (sourceRelative < 0 || sourceRelative + length > source.length) throw Error('Copia BPS fuori dai limiti della ROM.'); target.set(source.subarray(sourceRelative, sourceRelative + length), out); sourceRelative += length; out += length; }
+        else { targetRelative += readSigned(patch, state, end); if (targetRelative < 0 || targetRelative >= out) throw Error('Copia BPS non valida.'); for (let i = 0; i < length; i++) target[out++] = target[targetRelative++]; }
+      }
+      if (state.i !== end) throw Error('La patch contiene dati inattesi.');
+      if (crc32(target) !== expectedTarget) throw Error('CRC32 della ROM risultante non valido.');
+      return target;
     }
-    if (state.i !== end) throw Error('La patch contiene dati inattesi.');
-    if (crc32(target) !== expectedTarget) throw Error('CRC32 della ROM risultante non valido.');
-    return target;
-  }
-  function status(message, kind = 'error') { $('status').textContent = message; $('status').className = 'status ' + kind; }
-  function progress(message, value) { $('progressWrap').style.display = 'block'; $('progressText').textContent = message; $('progressPercent').textContent = Math.round(value) + '%'; $('progressBar').style.width = value + '%'; }
-  function choose(file) { status(''); $('result').style.display = 'none'; $('progressWrap').style.display = 'none'; if (resultUrl) { URL.revokeObjectURL(resultUrl); resultUrl = null; } selectedRom = null; button.disabled = true; if (!file) return; if (!file.name.toLowerCase().endsWith('.nds')) { status('Seleziona un file con estensione .nds.'); return; } if (!file.size || file.size > MAX_ROM_SIZE) { status('Il file è vuoto oppure supera il limite di 512 MiB.'); return; } selectedRom = file; $('selected').style.display = 'block'; $('selected').textContent = 'File selezionato: ' + file.name + ' (' + (file.size / 1048576).toFixed(1) + ' MiB)'; button.disabled = false; }
-  input.addEventListener('change', () => choose(input.files[0]));
-  for (const name of ['dragenter', 'dragover']) dropzone.addEventListener(name, e => { e.preventDefault(); dropzone.classList.add('drag'); });
-  for (const name of ['dragleave', 'drop']) dropzone.addEventListener(name, e => { e.preventDefault(); dropzone.classList.remove('drag'); });
-  dropzone.addEventListener('drop', e => choose(e.dataTransfer.files[0]));
-  button.addEventListener('click', async () => {
-    if (!selectedRom) return; button.disabled = true; status(''); $('result').style.display = 'none';
-    try {
-      progress('Lettura ROM…', 5);
-      const source = new Uint8Array(await selectedRom.arrayBuffer());
-      progress('Caricamento patch BPS…', 15);
-      const patchUrl = new URL(PATCH_FILE, document.baseURI);
-      const response = await fetch(patchUrl, { cache: 'no-store' });
-      if (!response.ok) throw Error('Impossibile caricare la patch (' + response.status + '). Controlla che il file BPS sia presente sul sito.');
-      const patch = new Uint8Array(await response.arrayBuffer());
-      progress('Verifica e applicazione…', 30);
-      await new Promise(resolve => setTimeout(resolve, 0));
-      const target = applyBps(source, patch);
-      progress('Preparazione del download…', 100);
-      resultUrl = URL.createObjectURL(new Blob([target], { type: 'application/octet-stream' }));
-      const download = $('download'); download.href = resultUrl; download.download = selectedRom.name.replace(/\.nds$/i, '') + '_IncontriVisibili.nds';
-      $('result').style.display = 'block'; status('Patch applicata correttamente. Scarica il file qui sopra.', 'success');
-    } catch (error) { status(error instanceof Error ? error.message : 'Errore imprevisto durante l’applicazione della patch.'); }
-    finally { button.disabled = !selectedRom; }
-  });
-})();
-</script>
+    function status(message, kind = 'error') { $('status').textContent = message; $('status').className = 'status ' + kind; }
+    function progress(message, value) { $('progressWrap').style.display = 'block'; $('progressText').textContent = message; $('progressPercent').textContent = Math.round(value) + '%'; $('progressBar').style.width = value + '%'; }
+    function choose(file) { status(''); $('result').style.display = 'none'; $('progressWrap').style.display = 'none'; if (resultUrl) { URL.revokeObjectURL(resultUrl); resultUrl = null; } selectedRom = file || null; $('selected').textContent = selectedRom ? 'Selezionato: ' + selectedRom.name : ''; button.disabled = !selectedRom; }
+    input.addEventListener('change', () => choose(input.files[0]));
+    for (const name of ['dragenter', 'dragover']) dropzone.addEventListener(name, e => { e.preventDefault(); dropzone.classList.add('drag'); });
+    for (const name of ['dragleave', 'drop']) dropzone.addEventListener(name, e => { e.preventDefault(); dropzone.classList.remove('drag'); });
+    dropzone.addEventListener('drop', e => choose(e.dataTransfer.files[0]));
+    button.addEventListener('click', async () => {
+      if (!selectedRom) return; button.disabled = true; status(''); $('result').style.display = 'none';
+      try {
+        progress('Lettura ROM…', 5);
+        const source = new Uint8Array(await selectedRom.arrayBuffer());
+        progress('Caricamento patch BPS…', 15);
+        const patchUrl = new URL(PATCH_FILE, document.baseURI);
+        const response = await fetch(patchUrl, { cache: 'no-store' });
+        if (!response.ok) throw Error('Impossibile caricare la patch (' + response.status + '). Controlla che il file BPS sia presente sul sito.');
+        const patch = new Uint8Array(await response.arrayBuffer());
+        progress('Verifica e applicazione…', 30);
+        await new Promise(resolve => setTimeout(resolve, 0));
+        const target = applyBps(source, patch);
+        progress('Preparazione del download…', 100);
+        resultUrl = URL.createObjectURL(new Blob([target], { type: 'application/octet-stream' }));
+        const download = $('download'); download.href = resultUrl; download.download = selectedRom.name.replace(/\.nds$/i, '') + '_IncontriVisibili.nds';
+        $('result').style.display = 'block'; status('Patch applicata correttamente. Scarica il file qui sopra.', 'success');
+      } catch (error) { status(error instanceof Error ? error.message : 'Errore imprevisto durante l’applicazione della patch.'); }
+      finally { button.disabled = !selectedRom; }
+    });
+  })();
+  </script>
 </body>
 </html>
