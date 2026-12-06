@@ -10,7 +10,7 @@ Apri `index.html` tramite un server web statico (ad esempio GitHub Pages). La pa
 
 Vuoi scaricare la patch manualmente? [Scarica la patch BPS Incontri Visibili v1.0.9](BoundlessBlack2ITA%20v1.0.9%20IncontriVisibili.bps?raw=1).
 
-Per applicarla manualmente, usa un patcher compatibile con il formato BPS e una copia legale della ROM italiana compatibile di Pokémon Black 2.
+Per applicarla manualmente, usa un patcher compatibile con il formato BPS e una copia della ROM di Pokémon Boundless Black 2 con la traduzione italiana già applicata.
 
 ## Privacy e verifiche
 
