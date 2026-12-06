@@ -1,6 +1,6 @@
-# Pokémon Boundless ITA — Incontri Visibili
+# Pokémon Boundless Black 2 ITA — Incontri Visibili
 
-Pagina statica per applicare nel browser la patch BPS `BoundlessBlack2ITA v1.0.9 IncontriVisibili.bps` a una ROM italiana di Pokémon Black 2.
+Pagina statica per applicare nel browser la patch BPS `BoundlessBlack2ITA v1.0.9 IncontriVisibili.bps` a una ROM tradotta in italiano di Pokémon Boundless Black 2.
 
 ## Avvio
 
