@@ -1,24 +1,60 @@
 'use strict';
 const maxSize = 512 * 1024 * 1024;
 
-function crcTable() {
-  const table = new Uint32Array(256);
+function crcTables() {
+  const tables = Array.from({ length: 8 }, () => new Uint32Array(256));
   for (let n = 0; n < 256; n++) {
     let value = n;
     for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
-    table[n] = value >>> 0;
+    tables[0][n] = value >>> 0;
   }
-  return table;
+  for (let slice = 1; slice < tables.length; slice++) {
+    const previous = tables[slice - 1];
+    for (let n = 0; n < 256; n++) {
+      tables[slice][n] = (previous[n] >>> 8) ^ tables[0][previous[n] & 0xff];
+    }
+  }
+  return tables;
 }
-const CRC_TABLE = crcTable();
+const CRC_TABLES = crcTables();
 
+// Slicing-by-8 processes eight bytes per iteration while producing the same
+// standard CRC-32 used by BPS. This keeps all BPS integrity checks enabled.
 function crc32(bytes, onProgress, progressStart, progressSpan) {
   let crc = 0xffffffff;
+  let i = 0;
   const reportEvery = 16 * 1024 * 1024;
-  for (let i = 0; i < bytes.length; i++) {
-    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xff];
-    if (onProgress && i > 0 && i % reportEvery === 0) {
+  let nextReport = reportEvery;
+
+  while (i + 8 <= bytes.length) {
+    crc = (crc ^ (
+      bytes[i] |
+      (bytes[i + 1] << 8) |
+      (bytes[i + 2] << 16) |
+      (bytes[i + 3] << 24)
+    )) >>> 0;
+    crc = (
+      CRC_TABLES[7][crc & 0xff] ^
+      CRC_TABLES[6][(crc >>> 8) & 0xff] ^
+      CRC_TABLES[5][(crc >>> 16) & 0xff] ^
+      CRC_TABLES[4][crc >>> 24] ^
+      CRC_TABLES[3][bytes[i + 4]] ^
+      CRC_TABLES[2][bytes[i + 5]] ^
+      CRC_TABLES[1][bytes[i + 6]] ^
+      CRC_TABLES[0][bytes[i + 7]]
+    );
+    i += 8;
+    if (onProgress && i >= nextReport) {
       onProgress(progressStart + Math.floor((i / bytes.length) * progressSpan));
+      nextReport += reportEvery;
+    }
+  }
+
+  while (i < bytes.length) {
+    crc = (crc >>> 8) ^ CRC_TABLES[0][(crc ^ bytes[i++]) & 0xff];
+    if (onProgress && i >= nextReport) {
+      onProgress(progressStart + Math.floor((i / bytes.length) * progressSpan));
+      nextReport += reportEvery;
     }
   }
   return (crc ^ 0xffffffff) >>> 0;
