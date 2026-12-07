@@ -10,46 +10,27 @@ function crcTables() {
   }
   for (let slice = 1; slice < tables.length; slice++) {
     const previous = tables[slice - 1];
-    for (let n = 0; n < 256; n++) {
-      tables[slice][n] = (previous[n] >>> 8) ^ tables[0][previous[n] & 0xff];
-    }
+    for (let n = 0; n < 256; n++) tables[slice][n] = (previous[n] >>> 8) ^ tables[0][previous[n] & 0xff];
   }
   return tables;
 }
 const CRC_TABLES = crcTables();
 
-// Slicing-by-8 processes eight bytes per iteration while producing the same
-// standard CRC-32 used by BPS. This keeps all BPS integrity checks enabled.
+// Slicing-by-8 keeps the BPS integrity checks fast for large ROM images.
 function crc32(bytes, onProgress, progressStart, progressSpan) {
   let crc = 0xffffffff;
   let i = 0;
   const reportEvery = 16 * 1024 * 1024;
   let nextReport = reportEvery;
-
   while (i + 8 <= bytes.length) {
-    crc = (crc ^ (
-      bytes[i] |
-      (bytes[i + 1] << 8) |
-      (bytes[i + 2] << 16) |
-      (bytes[i + 3] << 24)
-    )) >>> 0;
-    crc = (
-      CRC_TABLES[7][crc & 0xff] ^
-      CRC_TABLES[6][(crc >>> 8) & 0xff] ^
-      CRC_TABLES[5][(crc >>> 16) & 0xff] ^
-      CRC_TABLES[4][crc >>> 24] ^
-      CRC_TABLES[3][bytes[i + 4]] ^
-      CRC_TABLES[2][bytes[i + 5]] ^
-      CRC_TABLES[1][bytes[i + 6]] ^
-      CRC_TABLES[0][bytes[i + 7]]
-    );
+    crc = (crc ^ (bytes[i] | (bytes[i + 1] << 8) | (bytes[i + 2] << 16) | (bytes[i + 3] << 24))) >>> 0;
+    crc = CRC_TABLES[7][crc & 0xff] ^ CRC_TABLES[6][(crc >>> 8) & 0xff] ^ CRC_TABLES[5][(crc >>> 16) & 0xff] ^ CRC_TABLES[4][crc >>> 24] ^ CRC_TABLES[3][bytes[i + 4]] ^ CRC_TABLES[2][bytes[i + 5]] ^ CRC_TABLES[1][bytes[i + 6]] ^ CRC_TABLES[0][bytes[i + 7]];
     i += 8;
     if (onProgress && i >= nextReport) {
       onProgress(progressStart + Math.floor((i / bytes.length) * progressSpan));
       nextReport += reportEvery;
     }
   }
-
   while (i < bytes.length) {
     crc = (crc >>> 8) ^ CRC_TABLES[0][(crc ^ bytes[i++]) & 0xff];
     if (onProgress && i >= nextReport) {
@@ -81,28 +62,21 @@ function readSigned(bytes, state, limit) {
 }
 
 function applyBps(source, patch, progress) {
-  if (patch.length < 16 || patch[0] !== 66 || patch[1] !== 80 || patch[2] !== 83 || patch[3] !== 49) {
-    throw new Error('Il file selezionato non è una patch BPS valida.');
-  }
+  if (patch.length < 16 || patch[0] !== 66 || patch[1] !== 80 || patch[2] !== 83 || patch[3] !== 49) throw new Error('Il file selezionato non è una patch BPS valida.');
   const view = new DataView(patch.buffer, patch.byteOffset, patch.byteLength);
   const end = patch.length - 12;
   const expectedSource = view.getUint32(end, true);
   const expectedTarget = view.getUint32(end + 4, true);
   const expectedPatch = view.getUint32(end + 8, true);
-  if (crc32(patch.subarray(0, patch.length - 4)) !== expectedPatch) {
-    throw new Error('La verifica CRC32 della patch non è riuscita.');
-  }
+  if (crc32(patch.subarray(0, patch.length - 4)) !== expectedPatch) throw new Error('La verifica CRC32 della patch non è riuscita.');
   const state = { i: 4 };
   const sourceSize = readVarint(patch, state, end);
   const targetSize = readVarint(patch, state, end);
   const metadataSize = readVarint(patch, state, end);
   if (sourceSize !== source.length) throw new Error('Dimensione ROM non compatibile con questa patch.');
-  if (crc32(source, percent => progress('Verifica della ROM…', 20 + Math.floor(percent * 0.35)), 0, 100) !== expectedSource) {
-    throw new Error('ROM non compatibile: controlla la versione e le patch già applicate.');
-  }
+  if (crc32(source, percent => progress('Verifica della ROM…', 20 + Math.floor(percent * 0.35)), 0, 100) !== expectedSource) throw new Error('ROM non compatibile: controlla la versione e le patch già applicate.');
   if (targetSize > maxSize || state.i + metadataSize > end) throw new Error('Dimensioni o metadati della patch non validi.');
   state.i += metadataSize;
-
   const target = new Uint8Array(targetSize);
   let out = 0, sourceRelative = 0, targetRelative = 0;
   let nextProgress = 1;
@@ -140,17 +114,54 @@ function applyBps(source, patch, progress) {
     }
   }
   if (state.i !== end) throw new Error('La patch contiene dati inattesi.');
-  if (crc32(target, percent => progress('Verifica della ROM patchata…', 90 + Math.floor(percent * 0.08)), 0, 100) !== expectedTarget) {
-    throw new Error('La ROM risultante non supera il controllo CRC32.');
-  }
+  if (crc32(target, percent => progress('Verifica della ROM patchata…', 90 + Math.floor(percent * 0.08)), 0, 100) !== expectedTarget) throw new Error('La ROM risultante non supera il controllo CRC32.');
   return target;
+}
+
+// Minimal BinFile adapter required by RomPatcher.js's VCDIFF decoder.
+function BinFile(source) {
+  this._u8array = typeof source === 'number' ? new Uint8Array(source) : (source instanceof Uint8Array ? source : new Uint8Array(source));
+  this.fileSize = this._u8array.byteLength;
+  this.offset = 0;
+  this.littleEndian = false;
+}
+BinFile.prototype.seek = function (offset) { this.offset = offset; };
+BinFile.prototype.skip = function (length) { this.offset += length; };
+BinFile.prototype.isEOF = function () { return this.offset >= this.fileSize; };
+BinFile.prototype.readU8 = function () { return this._u8array[this.offset++]; };
+BinFile.prototype.readU32 = function () {
+  const value = this.littleEndian
+    ? (this._u8array[this.offset] | (this._u8array[this.offset + 1] << 8) | (this._u8array[this.offset + 2] << 16) | (this._u8array[this.offset + 3] << 24))
+    : ((this._u8array[this.offset] << 24) | (this._u8array[this.offset + 1] << 16) | (this._u8array[this.offset + 2] << 8) | this._u8array[this.offset + 3]);
+  this.offset += 4;
+  return value >>> 0;
+};
+
+function applyXdelta(source, patch, progress) {
+  if (patch.length < 5 || patch[0] !== 0xd6 || patch[1] !== 0xc3 || patch[2] !== 0xc4) throw new Error('Il file selezionato non è una patch xdelta/VCDIFF valida.');
+  progress('Caricamento del decoder xdelta…', 25);
+  // VCDIFF decoder from RomPatcher.js (MIT), pinned to a stable upstream commit.
+  // Loading it in the worker keeps the CPU-intensive decompression off the UI thread.
+  importScripts(
+    'https://raw.githubusercontent.com/marcrobledo/RomPatcher.js/4f17297cd1dc0835a0b0747497fa15f5f63f1623/rom-patcher-js/modules/RomPatcher.format.vcdiff.js'
+  );
+  const sourceFile = new BinFile(source);
+  const patchFile = new BinFile(patch);
+  self.romFile = sourceFile; // VCDIFF implementation reads the source from this worker-global.
+  progress('Applicazione patch xdelta nel worker…', 35);
+  const output = VCDIFF.fromFile(patchFile).apply(sourceFile, false);
+  if (!output || !output._u8array || output._u8array.byteLength > maxSize) throw new Error('La ROM risultante supera il limite consentito o non è valida.');
+  progress('Patch xdelta applicata.', 98);
+  return output._u8array;
 }
 
 self.onmessage = event => {
   try {
     const source = new Uint8Array(event.data.source);
     const patch = new Uint8Array(event.data.patch);
-    const output = applyBps(source, patch, (text, percent) => self.postMessage({ type: 'progress', text, percent: Math.min(percent, 98) }));
+    const progress = (text, percent) => self.postMessage({ type: 'progress', text, percent: Math.min(percent, 98) });
+    const format = event.data.format || 'bps';
+    const output = format === 'xdelta' ? applyXdelta(source, patch, progress) : applyBps(source, patch, progress);
     self.postMessage({ type: 'done', buffer: output.buffer }, [output.buffer]);
   } catch (error) {
     self.postMessage({ type: 'error', message: error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.' });

@@ -70,7 +70,8 @@
 
     try {
       const sourceBuffer = await selected.arrayBuffer();
-      updateProgress('Caricamento patch BPS…', 15);
+      const format = button.dataset.format || (/\.xdelta3?$/i.test(button.dataset.patch) ? 'xdelta' : 'bps');
+      updateProgress(format === 'xdelta' ? 'Caricamento patch xdelta…' : 'Caricamento patch BPS…', 15);
       const response = await fetch(new URL(button.dataset.patch, document.baseURI), { cache: 'force-cache' });
       if (!response.ok) throw new Error(`Impossibile caricare la patch (${response.status}).`);
       const patchBuffer = await response.arrayBuffer();
@@ -85,7 +86,7 @@
           else if (data.type === 'error') reject(new Error(data.message));
         };
         worker.onerror = event => reject(new Error(event.message || 'Errore durante l’elaborazione della ROM.'));
-        worker.postMessage({ source: sourceBuffer, patch: patchBuffer }, [sourceBuffer, patchBuffer]);
+        worker.postMessage({ source: sourceBuffer, patch: patchBuffer, format }, [sourceBuffer, patchBuffer]);
       });
 
       if (resultUrl) URL.revokeObjectURL(resultUrl);
