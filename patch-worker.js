@@ -1,0 +1,122 @@
+'use strict';
+const maxSize = 512 * 1024 * 1024;
+
+function crcTable() {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let value = n;
+    for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
+    table[n] = value >>> 0;
+  }
+  return table;
+}
+const CRC_TABLE = crcTable();
+
+function crc32(bytes, onProgress, progressStart, progressSpan) {
+  let crc = 0xffffffff;
+  const reportEvery = 16 * 1024 * 1024;
+  for (let i = 0; i < bytes.length; i++) {
+    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xff];
+    if (onProgress && i > 0 && i % reportEvery === 0) {
+      onProgress(progressStart + Math.floor((i / bytes.length) * progressSpan));
+    }
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+function readVarint(bytes, state, limit) {
+  let value = 0, shift = 1;
+  for (let count = 0; count < 10; count++) {
+    if (state.i >= limit) throw new Error('La patch BPS è incompleta.');
+    const x = bytes[state.i++];
+    value += (x & 127) * shift;
+    if (!Number.isSafeInteger(value)) throw new Error('Dimensione BPS non valida.');
+    if (x & 128) return value;
+    shift *= 128;
+    value += shift;
+  }
+  throw new Error('Valore BPS non valido.');
+}
+
+function readSigned(bytes, state, limit) {
+  const value = readVarint(bytes, state, limit);
+  const magnitude = Math.floor(value / 2);
+  return value & 1 ? -magnitude : magnitude;
+}
+
+function applyBps(source, patch, progress) {
+  if (patch.length < 16 || patch[0] !== 66 || patch[1] !== 80 || patch[2] !== 83 || patch[3] !== 49) {
+    throw new Error('Il file selezionato non è una patch BPS valida.');
+  }
+  const view = new DataView(patch.buffer, patch.byteOffset, patch.byteLength);
+  const end = patch.length - 12;
+  const expectedSource = view.getUint32(end, true);
+  const expectedTarget = view.getUint32(end + 4, true);
+  const expectedPatch = view.getUint32(end + 8, true);
+  if (crc32(patch.subarray(0, patch.length - 4)) !== expectedPatch) {
+    throw new Error('La verifica CRC32 della patch non è riuscita.');
+  }
+  const state = { i: 4 };
+  const sourceSize = readVarint(patch, state, end);
+  const targetSize = readVarint(patch, state, end);
+  const metadataSize = readVarint(patch, state, end);
+  if (sourceSize !== source.length) throw new Error('Dimensione ROM non compatibile con questa patch.');
+  if (crc32(source, percent => progress('Verifica della ROM…', 20 + Math.floor(percent * 0.35)), 0, 100) !== expectedSource) {
+    throw new Error('ROM non compatibile: controlla la versione e le patch già applicate.');
+  }
+  if (targetSize > maxSize || state.i + metadataSize > end) throw new Error('Dimensioni o metadati della patch non validi.');
+  state.i += metadataSize;
+
+  const target = new Uint8Array(targetSize);
+  let out = 0, sourceRelative = 0, targetRelative = 0;
+  let nextProgress = 1;
+  while (out < targetSize) {
+    if (state.i >= end) throw new Error('La patch BPS è incompleta.');
+    const action = readVarint(patch, state, end);
+    const mode = action & 3;
+    const length = Math.floor(action / 4) + 1;
+    if (length > targetSize - out) throw new Error('Azione BPS oltre la dimensione prevista.');
+    if (mode === 0) {
+      if (out + length > source.length) throw new Error('Lettura ROM sorgente fuori dai limiti.');
+      target.set(source.subarray(out, out + length), out);
+    } else if (mode === 1) {
+      if (state.i + length > end) throw new Error('Dati letterali BPS incompleti.');
+      target.set(patch.subarray(state.i, state.i + length), out);
+      state.i += length;
+    } else if (mode === 2) {
+      sourceRelative += readSigned(patch, state, end);
+      if (sourceRelative < 0 || sourceRelative + length > source.length) throw new Error('Copia BPS fuori dai limiti della ROM.');
+      target.set(source.subarray(sourceRelative, sourceRelative + length), out);
+      sourceRelative += length;
+    } else {
+      targetRelative += readSigned(patch, state, end);
+      if (targetRelative < 0 || targetRelative >= out) throw new Error('Copia BPS non valida.');
+      for (let n = 0; n < length; n++) {
+        if (targetRelative >= out + n) throw new Error('Copia BPS non valida.');
+        target[out + n] = target[targetRelative++];
+      }
+    }
+    out += length;
+    const percent = Math.floor((out / targetSize) * 100);
+    if (percent >= nextProgress) {
+      progress('Applicazione patch…', 55 + Math.floor(percent * 0.35));
+      nextProgress = percent + 1;
+    }
+  }
+  if (state.i !== end) throw new Error('La patch contiene dati inattesi.');
+  if (crc32(target, percent => progress('Verifica della ROM patchata…', 90 + Math.floor(percent * 0.08)), 0, 100) !== expectedTarget) {
+    throw new Error('La ROM risultante non supera il controllo CRC32.');
+  }
+  return target;
+}
+
+self.onmessage = event => {
+  try {
+    const source = new Uint8Array(event.data.source);
+    const patch = new Uint8Array(event.data.patch);
+    const output = applyBps(source, patch, (text, percent) => self.postMessage({ type: 'progress', text, percent: Math.min(percent, 98) }));
+    self.postMessage({ type: 'done', buffer: output.buffer }, [output.buffer]);
+  } catch (error) {
+    self.postMessage({ type: 'error', message: error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.' });
+  }
+};
