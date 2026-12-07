@@ -1,0 +1,1 @@
+.changelog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;gap:14px}.changelog .info{min-width:0}.changelog ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px 22px;padding-left:20px}.changelog li{padding-left:2px;line-height:1.55}
