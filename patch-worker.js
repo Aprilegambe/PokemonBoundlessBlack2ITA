@@ -137,14 +137,35 @@ BinFile.prototype.readU32 = function () {
   return value >>> 0;
 };
 
-function applyXdelta(source, patch, progress) {
+const vcdiffDecoderUrl = 'https://raw.githubusercontent.com/marcrobledo/RomPatcher.js/4f17297cd1dc0835a0b0747497fa15f5f63f1623/rom-patcher-js/modules/RomPatcher.format.vcdiff.js';
+let vcdiffDecoderLoaded = false;
+
+async function loadVcdiffDecoder() {
+  if (vcdiffDecoderLoaded) return;
+  let response;
+  try {
+    response = await fetch(vcdiffDecoderUrl, { mode: 'cors', cache: 'force-cache' });
+  } catch {
+    throw new Error('Impossibile scaricare il decoder xdelta. Controlla la connessione e riprova.');
+  }
+  if (!response.ok) throw new Error(`Impossibile caricare il decoder xdelta (${response.status}).`);
+  const script = await response.text();
+  const scriptUrl = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
+  try {
+    // importScripts rejects a cross-origin URL in classic workers. Fetch the
+    // source with CORS, then import the same-origin blob URL in this worker.
+    importScripts(scriptUrl);
+    vcdiffDecoderLoaded = typeof VCDIFF !== 'undefined';
+    if (!vcdiffDecoderLoaded) throw new Error('Il decoder xdelta non è stato inizializzato.');
+  } finally {
+    URL.revokeObjectURL(scriptUrl);
+  }
+}
+
+async function applyXdelta(source, patch, progress) {
   if (patch.length < 5 || patch[0] !== 0xd6 || patch[1] !== 0xc3 || patch[2] !== 0xc4) throw new Error('Il file selezionato non è una patch xdelta/VCDIFF valida.');
   progress('Caricamento del decoder xdelta…', 25);
-  // VCDIFF decoder from RomPatcher.js (MIT), pinned to a stable upstream commit.
-  // Loading it in the worker keeps the CPU-intensive decompression off the UI thread.
-  importScripts(
-    'https://raw.githubusercontent.com/marcrobledo/RomPatcher.js/4f17297cd1dc0835a0b0747497fa15f5f63f1623/rom-patcher-js/modules/RomPatcher.format.vcdiff.js'
-  );
+  await loadVcdiffDecoder();
   const sourceFile = new BinFile(source);
   const patchFile = new BinFile(patch);
   self.romFile = sourceFile; // VCDIFF implementation reads the source from this worker-global.
@@ -155,13 +176,13 @@ function applyXdelta(source, patch, progress) {
   return output._u8array;
 }
 
-self.onmessage = event => {
+self.onmessage = async event => {
   try {
     const source = new Uint8Array(event.data.source);
     const patch = new Uint8Array(event.data.patch);
     const progress = (text, percent) => self.postMessage({ type: 'progress', text, percent: Math.min(percent, 98) });
     const format = event.data.format || 'bps';
-    const output = format === 'xdelta' ? applyXdelta(source, patch, progress) : applyBps(source, patch, progress);
+    const output = format === 'xdelta' ? await applyXdelta(source, patch, progress) : applyBps(source, patch, progress);
     self.postMessage({ type: 'done', buffer: output.buffer }, [output.buffer]);
   } catch (error) {
     self.postMessage({ type: 'error', message: error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.' });
