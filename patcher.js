@@ -11,6 +11,8 @@
   let resultUrl = null;
   let worker = null;
   let running = false;
+  let completed = false;
+  const applyLabel = button.textContent.trim();
 
   const status = (text, success = false) => {
     const el = $('status');
@@ -28,8 +30,10 @@
     if (running) return;
     selected = file || null;
     $('selected').textContent = selected ? `${selected.name} · ${(selected.size / 1048576).toFixed(1)} MiB` : '';
+    completed = false;
+    button.dataset.mode = 'apply';
+    button.textContent = applyLabel;
     button.disabled = !selected || selected.size > maxSize || button.dataset.patchReady !== 'true';
-    $('result').style.display = 'none';
     $('progressWrap').style.display = 'none';
     status(selected && selected.size > maxSize ? 'Il file supera il limite di 512 MiB.' : '');
     if (resultUrl) URL.revokeObjectURL(resultUrl);
@@ -61,10 +65,20 @@
 
   const workerUrl = new URL('./patch-worker.js', document.currentScript.src);
   button.addEventListener('click', async () => {
-    if (!selected || running) return;
+    if (running) return;
+    if (completed && resultUrl) {
+      const download = document.createElement('a');
+      download.href = resultUrl;
+      download.download = `${selected.name.replace(/\\.nds$/i, '')}${button.dataset.suffix || '_patched'}.nds`;
+      document.body.append(download);
+      download.click();
+      download.remove();
+      return;
+    }
+    if (!selected) return;
     running = true;
     button.disabled = true;
-    $('result').style.display = 'none';
+    button.textContent = 'Applicazione in corso…';
     $('progressWrap').style.display = 'block';
     updateProgress('Lettura ROM…', 5);
 
@@ -96,16 +110,21 @@
       anchor.href = resultUrl;
       anchor.download = `${base}${button.dataset.suffix || '_patched'}.nds`;
       updateProgress('Patch applicata correttamente.', 100);
-      $('result').style.display = 'block';
-      status('Patch applicata. La ROM non è stata caricata online.', true);
+      completed = true;
+      button.dataset.mode = 'download';
+      button.textContent = `Scarica ROM con patch · ${button.dataset.patch}`;
+      status('Patch applicata. Premi il pulsante per scaricare la ROM modificata.', true);
     } catch (error) {
       $('progressWrap').style.display = 'none';
+      completed = false;
+      button.dataset.mode = 'apply';
+      button.textContent = applyLabel;
       status(error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.');
     } finally {
       if (worker) worker.terminate();
       worker = null;
       running = false;
-      button.disabled = !selected || selected.size > maxSize || button.dataset.patchReady !== 'true';
+      button.disabled = completed ? false : (!selected || selected.size > maxSize || button.dataset.patchReady !== 'true');
     }
   });
 })();
