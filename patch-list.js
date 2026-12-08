@@ -50,6 +50,9 @@
 
       const selected = patches[0];
       button.dataset.patch = selected.name;
+      button.dataset.patchReady = 'true';
+      const romInput = document.getElementById('rom');
+      button.disabled = !romInput || !romInput.files || !romInput.files[0] || romInput.files[0].size > 512 * 1024 * 1024;
       button.dataset.patchUrl = selected.download_url;
       if (manualLink) {
         manualLink.href = selected.download_url;
@@ -57,6 +60,7 @@
       }
       if (status) status.textContent = `Patch individuata: ${selected.name}`;
     } catch (error) {
+      button.dataset.patchReady = 'false';
       button.disabled = true;
       if (status) status.textContent = error instanceof Error
         ? `Impossibile individuare automaticamente la patch: ${error.message}`
