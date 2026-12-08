@@ -105,10 +105,6 @@
 
       if (resultUrl) URL.revokeObjectURL(resultUrl);
       resultUrl = URL.createObjectURL(new Blob([outputBuffer], { type: 'application/octet-stream' }));
-      const anchor = $('download');
-      const base = selected.name.replace(/\.nds$/i, '');
-      anchor.href = resultUrl;
-      anchor.download = `${base}${button.dataset.suffix || '_patched'}.nds`;
       updateProgress('Patch applicata correttamente.', 100);
       completed = true;
       button.dataset.mode = 'download';
