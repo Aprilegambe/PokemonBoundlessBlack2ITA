@@ -28,7 +28,7 @@
     if (running) return;
     selected = file || null;
     $('selected').textContent = selected ? `${selected.name} · ${(selected.size / 1048576).toFixed(1)} MiB` : '';
-    button.disabled = !selected || selected.size > maxSize;
+    button.disabled = !selected || selected.size > maxSize || button.dataset.patchReady !== 'true';
     $('result').style.display = 'none';
     $('progressWrap').style.display = 'none';
     status(selected && selected.size > maxSize ? 'Il file supera il limite di 512 MiB.' : '');
@@ -105,7 +105,7 @@
       if (worker) worker.terminate();
       worker = null;
       running = false;
-      button.disabled = !selected || selected.size > maxSize;
+      button.disabled = !selected || selected.size > maxSize || button.dataset.patchReady !== 'true';
     }
   });
 })();
