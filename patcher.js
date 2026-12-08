@@ -49,7 +49,7 @@
   }
   drop.addEventListener('drop', e => choose(e.dataTransfer.files[0]));
 
-  // A low-key pointer to the original English patch, shown only on this page.
+  // Link for English ROM users who want visible encounters.
   if (/\/IncontriVisibili(?:\/|$)/i.test(location.pathname)) {
     const manual = document.querySelector('.manual-patch');
     if (manual) {
@@ -57,7 +57,7 @@
       link.href = 'https://www.reddit.com/r/PkmnBoundlessBlack2/comments/1y8s7gt/romhack_author_gave_me_the_ok_to_share_the/';
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = 'Vuoi la patch per la versione inglese?';
+      link.textContent = 'Giochi in inglese e vuoi gli incontri visibili?';
       link.style.cssText = 'display:block;margin-top:10px;color:var(--muted);font-size:.88rem;text-decoration:underline;text-underline-offset:3px;';
       manual.append(link);
     }
