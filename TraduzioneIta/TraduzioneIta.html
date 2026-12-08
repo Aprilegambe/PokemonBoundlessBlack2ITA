@@ -44,7 +44,8 @@
       <span>File .nds · la ROM resta sul tuo dispositivo</span>
     </label>
     <p id="selected" class="selected" aria-live="polite"></p>
-    <button id="patchBtn" class="primary" type="button" data-format="xdelta" data-patch="BoundlessBlack2ITA%20v1.0.9%20TraduzioneIta.xdelta" data-suffix="_TraduzioneITA" disabled>Applica traduzione italiana</button>
+    <button id="patchBtn" class="primary" type="button" data-format="xdelta" data-patch-folder="TraduzioneIta" data-patch="" data-suffix="_TraduzioneITA" disabled>Applica traduzione italiana</button>
+    <p id="patchListStatus" class="status" role="status" aria-live="polite">Ricerca automatica della patch…</p>
     <p id="status" class="status" role="status" aria-live="polite"></p>
     <div id="progressWrap" class="progress-wrap" style="display:none" aria-live="polite">
       <div class="progress-heading"><span id="progressText">Preparazione…</span><span id="progressPercent">0%</span></div>
@@ -70,6 +71,7 @@
   </footer>
 </main>
 <div class="credits">By Mancussso</div>
+<script src="../patch-list.js" defer></script>
 <script src="../patcher.js" defer></script>
 </body>
 </html>
