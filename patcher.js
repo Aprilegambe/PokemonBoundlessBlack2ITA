@@ -69,7 +69,7 @@
     if (completed && resultUrl) {
       const download = document.createElement('a');
       download.href = resultUrl;
-      download.download = `${selected.name.replace(/\\.nds$/i, '')}${button.dataset.suffix || '_patched'}.nds`;
+      download.download = `${selected.name.replace(/\.nds$/i, '')}${button.dataset.suffix || '_patched'}.nds`;
       document.body.append(download);
       download.click();
       download.remove();
