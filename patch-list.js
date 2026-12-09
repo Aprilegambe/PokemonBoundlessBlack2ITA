@@ -106,8 +106,16 @@
         manualLink.textContent = `Scarica patch ${format.toUpperCase()}`;
       }
       if (status) {
+        const patchLabels = {
+          'TraduzioneIta': 'Traduzione italiana',
+          'QoL': 'QoL ALL IN ONE PC',
+          'QoL+IncontriVisibili': 'QoL + Incontri Visibili'
+        };
+        const patchLabel = patchLabels[folder] || 'Patch';
         const version = versionTextOf(selected.name);
-        status.textContent = version ? `Patch pronta · Versione ${version}` : 'Patch pronta.';
+        status.textContent = version
+          ? `Patch pronta · Versione ${version} · ${patchLabel}`
+          : `Patch pronta · ${patchLabel}`;
       }
     } catch (error) {
       button.dataset.patchReady = 'false';
