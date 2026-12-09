@@ -77,3 +77,43 @@
   letter-spacing: .1em;
 }
 .status:empty { display: none; }
+
+
+/* Sezione download manuale: testo e collegamento sempre generici, senza nome file */
+.notice.base.manual-download {
+  align-items: center;
+}
+.notice.base.manual-download p {
+  font-size: .95rem;
+}
+.notice.base.manual-download p:after {
+  content: none;
+}
+.notice.base.manual-download > .resource-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 16px;
+  border: 1px solid #1689a6;
+  border-radius: 11px;
+  background: #0e2b37;
+  color: var(--electric);
+  white-space: nowrap;
+}
+.notice.base.manual-download > .resource-link:hover {
+  border-color: var(--electric);
+  background: #123847;
+}
+.manual-extra {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: .88rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 720px) {
+  .notice.base.manual-download > .resource-link {
+    white-space: normal;
+  }
+}
