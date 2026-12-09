@@ -159,7 +159,7 @@ async function applyXdelta(source, patch, progress, expectedSourceCrc32) {
     progress('Verifica compatibilità della ROM…', 18);
     const actual = crc32(source, percent => progress('Verifica compatibilità della ROM…', 18 + Math.floor(percent * 0.12)), 0, 100);
     if (actual !== expected) {
-      throw new Error('ROM non compatibile: questa patch richiede Boundless Black 2 ITA v1.0.9 pulita (CRC32: f86ce5d1).');
+      throw new Error('ROM non compatibile: questa patch richiede Boundless Black 2 in INGLESE v1.0.9 pulita (CRC32: f86ce5d1).');
     }
   }
   progress('Caricamento del decoder xdelta…', 30);
