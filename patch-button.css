@@ -50,3 +50,30 @@
   .primary { transition: none; }
   .primary:not(:disabled):hover { transform: none; }
 }
+
+
+/* Avvisi di errore ben visibili, per evitare che passino inosservati */
+.status.error {
+  display: block;
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 2px solid #ff5b68;
+  border-left-width: 7px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #481b25, #2a171e);
+  color: #fff1f2;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.55;
+  box-shadow: 0 8px 26px rgba(255, 55, 75, 0.22);
+}
+.status.error::before {
+  content: "CONTROLLO FALLITO";
+  display: block;
+  margin-bottom: 5px;
+  color: #ff9aa3;
+  font-size: .76rem;
+  font-weight: 900;
+  letter-spacing: .1em;
+}
+.status:empty { display: none; }
