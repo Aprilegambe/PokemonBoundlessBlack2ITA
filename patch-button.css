@@ -89,7 +89,7 @@
 .notice.base.manual-download p:after {
   content: none;
 }
-.notice.base.manual-download > .resource-link {
+.notice.base.manual-download .manual-patch > .resource-link {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -101,7 +101,7 @@
   color: var(--electric);
   white-space: nowrap;
 }
-.notice.base.manual-download > .resource-link:hover {
+.notice.base.manual-download .manual-patch > .resource-link:hover {
   border-color: var(--electric);
   background: #123847;
 }
@@ -113,7 +113,7 @@
   text-underline-offset: 3px;
 }
 @media (max-width: 720px) {
-  .notice.base.manual-download > .resource-link {
+  .notice.base.manual-download .manual-patch > .resource-link {
     white-space: normal;
   }
 }
