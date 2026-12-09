@@ -17,20 +17,20 @@
 
   const extension = format === 'xdelta' ? /\.xdelta3?$/i : /\.bps$/i;
   const versionTextOf = name => {
-    const dotted = name.match(/v?(\d+\.\d+(?:\.\d+){0,1})/i);
-    if (dotted) return 'v' + dotted[1];
-
-    // Supporta anche nomi come BB2_109_..., dove 109 indica la versione 1.0.9.
-    const compact = name.match(/(?:^|[_-])(\d{3})(?=[_.-])/);
+    // I nomi BB2_109_... codificano la versione come 1.0.9.
+    const compact = name.match(/^bb2_(\\d{3})(?:_|\\.|-)/i);
     if (compact) {
       const digits = compact[1];
-      return `v${digits[0]}.${digits[1]}.${digits[2]}`;
+      return `${digits[0]}.${digits[1]}.${digits[2]}`;
     }
-    return null;
+
+    // Fallback per i file che riportano già la versione con i punti.
+    const dotted = name.match(/v?(\\d+\\.\\d+(?:\\.\\d+){0,1})/i);
+    return dotted ? dotted[1] : null;
   };
   const versionOf = name => {
     const version = versionTextOf(name);
-    return version ? version.slice(1).split('.').map(Number) : null;
+    return version ? version.split('.').map(Number) : null;
   };
   const compareVersions = (a, b) => {
     const av = versionOf(a), bv = versionOf(b);
@@ -70,7 +70,7 @@
         manualLink.href = selected.download_url;
         manualLink.textContent = `Scarica patch ${format.toUpperCase()}`;
       }
-      if (status) status.textContent = `Versione patch: ${versionTextOf(selected.name) || 'non specificata'}.`;
+      if (status) status.textContent = `Patch pronta · Versione ${versionTextOf(selected.name) || 'non specificata'}.`;
     } catch (error) {
       button.dataset.patchReady = 'false';
       button.disabled = true;
