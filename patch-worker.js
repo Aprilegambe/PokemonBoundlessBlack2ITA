@@ -149,7 +149,7 @@ async function loadVcdiffDecoder() {
   }
 }
 
-async function applyXdelta(source, patch, progress, expectedSourceCrc32, expectedSourceName) {
+async function applyXdelta(source, patch, progress, expectedSourceCrc32, expectedSourceName, expectedTargetCrc32) {
   if (patch.length < 5 || patch[0] !== 0xd6 || patch[1] !== 0xc3 || patch[2] !== 0xc4) throw new Error('Il file selezionato non è una patch xdelta/VCDIFF valida.');
   if (expectedSourceCrc32) {
     const expected = Number.parseInt(expectedSourceCrc32, 16);
@@ -170,8 +170,24 @@ async function applyXdelta(source, patch, progress, expectedSourceCrc32, expecte
   progress('Applicazione patch xdelta nel worker…', 35);
   const output = VCDIFF.fromFile(patchFile).apply(sourceFile, false);
   if (!output || !output._u8array || output._u8array.byteLength > maxSize) throw new Error('La ROM risultante supera il limite consentito o non è valida.');
-  progress('Patch xdelta applicata.', 98);
-  return output._u8array;
+  const outputBytes = new Uint8Array(output._u8array);
+  if (expectedTargetCrc32) {
+    if (!/^[0-9a-f]{8}$/i.test(expectedTargetCrc32)) {
+      throw new Error('Checksum CRC32 del risultato non configurato correttamente.');
+    }
+    progress('Verifica integrità della ROM risultante…', 90);
+    const actualTargetCrc32 = crc32(
+      outputBytes,
+      percent => progress('Verifica integrità della ROM risultante…', 90 + Math.floor(percent * 0.08)),
+      0,
+      100
+    ).toString(16).padStart(8, '0');
+    if (actualTargetCrc32.toLowerCase() !== expectedTargetCrc32.toLowerCase()) {
+      throw new Error(`ROM risultante non valida: CRC32 ${actualTargetCrc32}, atteso ${expectedTargetCrc32.toLowerCase()}. Il file non verrà scaricato.`);
+    }
+  }
+  progress('Verifica CRC32 completata.', 98);
+  return outputBytes;
 }
 
 self.onmessage = async event => {
@@ -180,7 +196,7 @@ self.onmessage = async event => {
     const patch = new Uint8Array(event.data.patch);
     const progress = (text, percent) => self.postMessage({ type: 'progress', text, percent: Math.min(percent, 98) });
     const format = event.data.format || 'bps';
-    const output = format === 'xdelta' ? await applyXdelta(source, patch, progress, event.data.sourceCrc32, event.data.sourceName) : applyBps(source, patch, progress);
+    const output = format === 'xdelta' ? await applyXdelta(source, patch, progress, event.data.sourceCrc32, event.data.sourceName, event.data.targetCrc32) : applyBps(source, patch, progress);
     self.postMessage({ type: 'done', buffer: output.buffer }, [output.buffer]);
   } catch (error) {
     self.postMessage({ type: 'error', message: error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.' });
