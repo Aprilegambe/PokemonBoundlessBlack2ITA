@@ -100,7 +100,7 @@
           else if (data.type === 'error') reject(new Error(data.message));
         };
         worker.onerror = event => reject(new Error(event.message || 'Errore durante l’elaborazione della ROM.'));
-        worker.postMessage({ source: sourceBuffer, patch: patchBuffer, format }, [sourceBuffer, patchBuffer]);
+        worker.postMessage({ source: sourceBuffer, patch: patchBuffer, format, sourceCrc32: button.dataset.sourceCrc32 || '' }, [sourceBuffer, patchBuffer]);
       });
 
       if (resultUrl) URL.revokeObjectURL(resultUrl);
