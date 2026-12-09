@@ -149,9 +149,20 @@ async function loadVcdiffDecoder() {
   }
 }
 
-async function applyXdelta(source, patch, progress) {
+async function applyXdelta(source, patch, progress, expectedSourceCrc32) {
   if (patch.length < 5 || patch[0] !== 0xd6 || patch[1] !== 0xc3 || patch[2] !== 0xc4) throw new Error('Il file selezionato non è una patch xdelta/VCDIFF valida.');
-  progress('Caricamento del decoder xdelta…', 25);
+  if (expectedSourceCrc32) {
+    const expected = Number.parseInt(expectedSourceCrc32, 16);
+    if (!/^[0-9a-f]{8}$/i.test(expectedSourceCrc32) || !Number.isInteger(expected)) {
+      throw new Error('Checksum CRC32 di riferimento non configurato correttamente.');
+    }
+    progress('Verifica compatibilità della ROM…', 18);
+    const actual = crc32(source, percent => progress('Verifica compatibilità della ROM…', 18 + Math.floor(percent * 0.12)), 0, 100);
+    if (actual !== expected) {
+      throw new Error('ROM non compatibile: questa patch richiede Boundless Black 2 ITA v1.0.9 pulita (CRC32: f86ce5d1).');
+    }
+  }
+  progress('Caricamento del decoder xdelta…', 30);
   await loadVcdiffDecoder();
   const sourceFile = new BinFile(source);
   const patchFile = new BinFile(patch);
@@ -169,7 +180,7 @@ self.onmessage = async event => {
     const patch = new Uint8Array(event.data.patch);
     const progress = (text, percent) => self.postMessage({ type: 'progress', text, percent: Math.min(percent, 98) });
     const format = event.data.format || 'bps';
-    const output = format === 'xdelta' ? await applyXdelta(source, patch, progress) : applyBps(source, patch, progress);
+    const output = format === 'xdelta' ? await applyXdelta(source, patch, progress, event.data.sourceCrc32) : applyBps(source, patch, progress);
     self.postMessage({ type: 'done', buffer: output.buffer }, [output.buffer]);
   } catch (error) {
     self.postMessage({ type: 'error', message: error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.' });
