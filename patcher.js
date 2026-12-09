@@ -14,10 +14,10 @@
   let completed = false;
   const applyLabel = button.textContent.trim();
 
-  const status = (text, success = false) => {
+  const status = (text, success = false, error = false) => {
     const el = $('status');
     el.textContent = text;
-    el.className = `status${success ? ' success' : ''}`;
+    el.className = `status${success ? ' success' : error ? ' error' : ''}`;
   };
 
   const updateProgress = (text, percent) => {
@@ -115,7 +115,7 @@
       completed = false;
       button.dataset.mode = 'apply';
       button.textContent = applyLabel;
-      status(error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.');
+      status(`⚠️ ATTENZIONE — ${error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.'}`, false, true);
     } finally {
       if (worker) worker.terminate();
       worker = null;
