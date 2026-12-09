@@ -56,9 +56,9 @@
       button.dataset.patchUrl = selected.download_url;
       if (manualLink) {
         manualLink.href = selected.download_url;
-        manualLink.textContent = `Scarica la patch ${format.toUpperCase()} (${selected.name})`;
+        manualLink.textContent = `Scarica patch ${format.toUpperCase()}`;
       }
-      if (status) status.textContent = `Patch individuata: ${selected.name}`;
+      if (status) status.textContent = 'Patch pronta.';
     } catch (error) {
       button.dataset.patchReady = 'false';
       button.disabled = true;
