@@ -117,3 +117,19 @@
     white-space: normal;
   }
 }
+
+
+/* Collegamento al tutorial nella navigazione delle pagine patch */
+.quick-nav a.tutorial-nav {
+  border-color: #1689a6;
+  background: #0e2b37;
+  color: var(--electric);
+  font-weight: 700;
+}
+.quick-nav a.tutorial-nav:hover {
+  border-color: var(--electric);
+  color: #fff;
+}
+.notice.base.manual-download .manual-download-copy {
+  margin: 0;
+}
