@@ -105,7 +105,7 @@
         manualLink.href = selected.download_url;
         manualLink.textContent = `Scarica patch ${format.toUpperCase()}`;
       }
-      if (status) status.textContent = `Patch pronta · Versione ${versionTextOf(selected.name) || 'non specificata'}.`;
+      if (status) status.textContent = 'Patch pronta.';
     } catch (error) {
       button.dataset.patchReady = 'false';
       button.disabled = true;
