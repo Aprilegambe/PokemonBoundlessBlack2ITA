@@ -108,7 +108,7 @@
       updateProgress('Patch applicata correttamente.', 100);
       completed = true;
       button.dataset.mode = 'download';
-      button.textContent = `Scarica ROM con patch · ${button.dataset.patch}`;
+      button.textContent = 'Scarica ROM modificata (.nds)';
       status('Patch applicata. Premi il pulsante per scaricare la ROM modificata.', true);
     } catch (error) {
       $('progressWrap').style.display = 'none';
