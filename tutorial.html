@@ -14,7 +14,7 @@
     .device-icon{font-size:2rem;line-height:1.2}
     .help-note{margin:18px 0;padding:16px 18px;border:1px solid #5865f2;border-radius:15px;background:#20264b;color:#fff}
     .help-note a{color:#c9ceff;font-weight:800}
-    .tutorial-panel{scroll-margin-top:18px;margin:28px 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#141e28,#0e141b)}
+    .tutorial-panel[hidden]{display:none!important}.tutorial-panel{scroll-margin-top:18px;margin:28px 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#141e28,#0e141b)}
     .tutorial-panel h2{margin-top:0}
     .tutorial-panel h3{margin:22px 0 6px;color:var(--electric);font-size:1.05rem}
     .tutorial-panel p,.tutorial-panel li{color:#d0dde5}
@@ -39,22 +39,22 @@
   <section id="scelta" aria-label="Scegli il dispositivo">
     <div class="eyebrow">Seleziona il dispositivo</div>
     <div class="tutorial-choice">
-      <a class="tile" href="#pc-android"><span class="device-icon" aria-hidden="true">🖥️</span><h2>PC / Android</h2><p>La procedura è la stessa: guarda il video tutorial.</p><span class="go">Guarda il video →</span></a>
-      <a class="tile" href="#ios"><span class="device-icon" aria-hidden="true">📱</span><h2>iPhone / iPad (iOS)</h2><p>Segui la guida dedicata con Phosphor Emulator.</p><span class="go">Leggi la guida →</span></a>
+      <a class="tile" href="#pc-android" data-show-panel="pc-android"><span class="device-icon" aria-hidden="true">🖥️</span><h2>PC / Android</h2><p>La procedura è la stessa: guarda il video tutorial.</p><span class="go">Guarda il video →</span></a>
+      <a class="tile" href="#ios" data-show-panel="ios"><span class="device-icon" aria-hidden="true">📱</span><h2>iPhone / iPad (iOS)</h2><p>Segui la guida dedicata con Phosphor Emulator.</p><span class="go">Leggi la guida →</span></a>
       <a class="tile" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer"><span class="device-icon" aria-hidden="true">💬</span><h2>Hai dei dubbi?</h2><p>Nel nostro gruppo Discord troverai persone disponibili ad aiutarti durante la procedura.</p><span class="go">Entra nel Discord ↗</span></a>
     </div>
     <aside class="help-note"><strong>Ti serve una mano?</strong><br>Per qualsiasi dubbio o difficoltà, nel gruppo Discord c'è sempre qualcuno disposto a darti una mano.</aside>
   </section>
-  <section id="pc-android" class="tutorial-panel">
+  <section id="pc-android" class="tutorial-panel" hidden>
     <div class="eyebrow">PC e Android</div><h2>Video tutorial</h2>
     <p>Su PC e Android il procedimento è lo stesso. Segui il video dall'inizio alla fine.</p>
     <video class="video-frame" controls playsinline preload="metadata">
       <source src="TUTORIALSITO.mp4" type="video/mp4">
       Il tuo browser non supporta la riproduzione del video.
     </video>
-    <a class="back-link" href="#scelta">↑ Torna alla scelta del dispositivo</a>
+    <a class="back-link" href="#scelta" data-back-to-choice>↑ Torna alla scelta del dispositivo</a>
   </section>
-  <section id="ios" class="tutorial-panel">
+  <section id="ios" class="tutorial-panel" hidden>
     <div class="eyebrow">iPhone e iPad</div><h2>Applicare le patch con Phosphor Emulator</h2>
     <h3>Prima di iniziare</h3>
     <p>Assicurati di avere a disposizione:</p>
@@ -86,4 +86,36 @@
     <p>Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company. Progetto fan-made non ufficiale. Il sito distribuisce patch, non file ROM: usa solo copie legali.</p>
   </footer>
 </main><div class="credits">By Mancussso</div>
+<script>
+  (() => {
+    const panels = Array.from(document.querySelectorAll('.tutorial-panel'));
+    const choices = document.getElementById('scelta');
+    document.querySelectorAll('[data-show-panel]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const selected = document.getElementById(link.dataset.showPanel);
+        panels.forEach(panel => {
+          panel.hidden = panel !== selected;
+          if (panel !== selected) {
+            const video = panel.querySelector('video');
+            if (video) video.pause();
+          }
+        });
+        selected.hidden = false;
+        selected.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    document.querySelectorAll('[data-back-to-choice]').forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        panels.forEach(panel => {
+          panel.hidden = true;
+          const video = panel.querySelector('video');
+          if (video) { video.pause(); video.currentTime = 0; }
+        });
+        choices.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  })();
+</script>
 </body></html>
