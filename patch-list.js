@@ -15,15 +15,15 @@
     return;
   }
 
-  const extension = format === 'xdelta' ? /\\.xdelta3?$/i : /\\.bps$/i;
+  const extension = format === 'xdelta' ? /[.]xdelta3?$/i : /[.]bps$/i;
   const versionTextOf = name => {
     // BB2_109_... significa versione 1.0.9; BB2_110_... significa 1.1.0.
-    const compact = name.match(/^bb2_([0-9]{3})(?:_|\\.|-)/i);
+    const compact = name.match(/^bb2_([0-9]{3})(?:_|[.]|-)/i);
     if (compact) {
       const digits = compact[1];
       return `${digits[0]}.${digits[1]}.${digits[2]}`;
     }
-    const dotted = name.match(/v?([0-9]+\\.[0-9]+(?:\\.[0-9]+)?)/i);
+    const dotted = name.match(/v?([0-9]+[.][0-9]+(?:[.][0-9]+)?)/i);
     return dotted ? dotted[1] : null;
   };
 
@@ -66,7 +66,8 @@
     const data = await response.json();
     if (!Array.isArray(data.files)) throw new Error('Indice alternativo non valido.');
 
-    const prefix = '/' + folder.replace(/^\\/+|\\/+$/g, '') + '/';
+    const cleanFolder = folder.split('/').filter(Boolean).join('/');
+    const prefix = '/' + cleanFolder + '/';
     return data.files
       .filter(file => file.type === 'file' && file.name.startsWith(prefix))
       .map(file => {
@@ -76,7 +77,7 @@
       .filter(item => !item.relative.includes('/') && extension.test(item.relative))
       .map(item => ({
         name: item.relative,
-        download_url: 'https://raw.githubusercontent.com/Aprilegambe/PokemonBoundlessBlack2/main/' +
+        download_url: 'https://raw.githubusercontent.com/Aprilegambe/PokemonBoundlessBlack2ITA/main/' +
           (folder + '/' + item.relative).split('/').map(encodeURIComponent).join('/')
       }));
   };
