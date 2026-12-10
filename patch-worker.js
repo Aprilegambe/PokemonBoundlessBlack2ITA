@@ -180,6 +180,9 @@ async function loadVcdiffDecoder() {
   const progressInit = 'var targetWindowPosition = 0; //renombrar';
   if (!script.includes(progressInit)) throw new Error('Il decoder xdelta non espone il punto di inizializzazione del progresso.');
   script = script.replace(progressInit, progressInit + '\n\tvar progressReportedBytes = 0;');
+  const copyLoop = "while(size--){\n\t\t\t\t\t\ttempFile._u8array[targetWindowPosition + addRunDataIndex++]=sourceData._u8array[absAddr++];\n                        //targetU8[targetWindowPosition + targetWindowOffs++] = copySourceU8[absAddr++];\n                    }";
+  if (!script.includes(copyLoop)) throw new Error('La versione del decoder xdelta non è compatibile con l’ottimizzazione delle copie.');
+  script = script.replace(copyLoop, "var destinationOffset = targetWindowPosition + addRunDataIndex;\n                    if (sourceData === tempFile) {\n                        // VCDIFF target copies can overlap: copy the first pattern,\n                        // then expand it in native TypedArray.set chunks.\n                        var distance = destinationOffset - absAddr;\n                        if (distance <= 0) throw new Error(\"invalid overlapping VCDIFF copy\");\n                        var copied = Math.min(size, distance);\n                        tempFile._u8array.set(tempFile._u8array.subarray(absAddr, absAddr + copied), destinationOffset);\n                        while (copied < size) {\n                            var chunk = Math.min(copied, size - copied);\n                            tempFile._u8array.set(tempFile._u8array.subarray(destinationOffset, destinationOffset + chunk), destinationOffset + copied);\n                            copied += chunk;\n                        }\n                    } else {\n                        tempFile._u8array.set(sourceData._u8array.subarray(absAddr, absAddr + size), destinationOffset);\n                    }\n                    addRunDataIndex += size;");
   const scriptUrl = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
   try {
     // importScripts rejects a cross-origin URL in classic workers. Fetch the
@@ -226,7 +229,8 @@ async function applyXdelta(source, patch, progress, expectedSourceCrc32, expecte
     self.__vcdiffProgress = null;
   }
   if (!output || !output._u8array || output._u8array.byteLength > maxSize) throw new Error('La ROM risultante supera il limite consentito o non è valida.');
-  const outputBytes = new Uint8Array(output._u8array);
+  // BinFile already owns an exact-size Uint8Array; reuse it instead of copying the whole ROM.
+  const outputBytes = output._u8array;
   if (expectedTargetCrc32) {
     if (!/^[0-9a-f]{8}$/i.test(expectedTargetCrc32)) {
       throw new Error('Checksum CRC32 del risultato non configurato correttamente.');
