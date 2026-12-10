@@ -191,7 +191,7 @@ async function applyXdelta(source, patch, progress, expectedSourceCrc32, expecte
 
   // Start loading the decoder while the source ROM CRC32 is calculated.
   // The decoder response is cached by the browser for subsequent applications.
-  const decoderPromise = loadVcdiffDecoder();
+  const decoderPromise = loadVcdiffDecoder().then(() => null, error => error);
 
   if (expectedSourceCrc32) {
     const expected = Number.parseInt(expectedSourceCrc32, 16);
@@ -206,7 +206,8 @@ async function applyXdelta(source, patch, progress, expectedSourceCrc32, expecte
     }
   }
   progress('Caricamento del decoder xdelta…', 30);
-  await decoderPromise;
+  const decoderError = await decoderPromise;
+  if (decoderError) throw decoderError;
   const sourceFile = new BinFile(source);
   const patchFile = new BinFile(patch);
   self.romFile = sourceFile; // VCDIFF implementation reads the source from this worker-global.
