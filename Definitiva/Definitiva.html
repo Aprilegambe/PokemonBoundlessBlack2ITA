@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Patch Definitiva per Pokémon Boundless Black 2 in italiano.">
+  <link rel="icon" type="image/png" href="../Images/Emblema%20Neogotico%20di%20Zekrom%20e%20Reshiram.png">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../changelog.css">
+  <link rel="stylesheet" href="../patch-button.css">
+  <title>Definitiva · Pokémon Boundless Black 2</title>
+  <style>
+    .coming-soon{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#141e28,#0e141b);text-align:center}
+    .coming-soon .icon{font-size:2rem;margin-bottom:8px}
+    .coming-soon h2{margin:8px 0}
+    .coming-soon p{color:var(--muted);max-width:620px;margin:0 auto}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html"><img src="../Images/Emblema%20Neogotico%20di%20Zekrom%20e%20Reshiram.png" alt="Emblema di Zekrom e Reshiram"><span>Pokémon Boundless Black 2 · ITA</span></a>
+    <a class="resource-link discord" href="https://discord.gg/YkYhf9znCe" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+  </header>
+  <nav class="quick-nav" aria-label="Navigazione tra le pagine">
+    <a class="home-link" href="../index.html">← Home</a>
+    <a href="../TraduzioneIta/TraduzioneIta.html">Traduzione ITA</a>
+    <a href="../QoL/QoL.html">QoL</a>
+    <a href="../QoL%2BIncontriVisibili/QoL%2BIncontriVisibili.html">QoL + Incontri</a>
+    <a href="../tutorial.html" target="_blank" rel="noopener noreferrer">▶ Tutorial ↗</a>
+  </nav>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Patch fan-made · In preparazione</div>
+      <h1>Definitiva.</h1>
+      <p>Una patch aggiuntiva per Pokémon Boundless Black 2 in italiano.</p>
+    </div>
+    <img class="art" src="../Images/Artwork%20QoL%20Pok%C3%A9mon%20Boundless%20Black%202%20ITA.png" alt="Artwork di Pokémon Boundless Black 2">
+  </section>
+
+  <section id="not-ready" class="coming-soon">
+    <div class="icon" aria-hidden="true">🛠️</div>
+    <div class="eyebrow">Non ancora disponibile</div>
+    <h2>Stiamo preparando la patch</h2>
+    <p>La pagina è in fase di configurazione. La patch non è ancora stata caricata e il servizio di applicazione non è attivo. Torna più avanti!</p>
+  </section>
+
+  <section id="patch-content" hidden>
+    <section class="card">
+      <aside class="notice">
+        <b>Prima di iniziare</b>
+        <p>Questa patch deve essere applicata alla versione italiana pulita di Boundless Black 2 v1.0.9. Seleziona la ROM qui sotto: il file rimane sul tuo dispositivo durante tutta l'elaborazione.</p>
+      </aside>
+      <label class="drop" for="rom">
+        <input id="rom" type="file" accept=".nds,application/octet-stream">
+        <span class="upload-icon" aria-hidden="true">⚡</span>
+        <b>Trascina qui la ROM o clicca per selezionarla</b>
+        <span>File .nds · la ROM resta sul tuo dispositivo</span>
+      </label>
+      <p id="selected" class="selected" aria-live="polite"></p>
+      <button id="patchBtn" class="primary" type="button" data-format="xdelta" data-source-crc32="f86ce5d1" data-source-name="Boundless Black 2 ITA v1.0.9 pulita" data-patch-folder="Definitiva" data-patch="" data-suffix="_Definitiva" disabled>Applica patch Definitiva</button>
+      <p id="patchListStatus" class="status" role="status" aria-live="polite">Ricerca automatica della patch…</p>
+      <p id="status" class="status" role="alert" aria-live="assertive"></p>
+      <div id="progressWrap" class="progress-wrap" style="display:none" aria-live="polite">
+        <div class="progress-heading"><span id="progressText">Preparazione…</span><span id="progressPercent">0%</span></div>
+        <div class="progress-track"><div id="progressBar" class="progress-bar" style="width:0%"></div></div>
+      </div>
+    </section>
+    <section class="section" aria-label="Come funziona">
+      <div class="info"><b>01 · Seleziona la ROM</b><p>Usa la versione italiana pulita richiesta dalla patch.</p></div>
+      <div class="info"><b>02 · Applica la patch</b><p>La patch viene elaborata localmente nel browser.</p></div>
+      <div class="info"><b>03 · Scarica il risultato</b><p>Al termine, scarica e conserva la ROM modificata.</p></div>
+    </section>
+    <aside class="notice base manual-download">
+      <div><div class="eyebrow">Patch scaricabile</div><p class="manual-download-copy">Vuoi applicare manualmente la patch con un programma esterno?</p></div>
+      <div class="manual-patch"><a class="resource-link" href="#" download>Scarica la patch XDELTA</a></div>
+    </aside>
+  </section>
+
+  <footer class="site-footer">
+    <p><strong>Boundless Black 2</strong> è un hack di <strong>Magickappy</strong>. Traduzione italiana a cura di <strong>Farivii</strong>.</p>
+    <p>Pokémon appartiene a Nintendo, Game Freak e The Pokémon Company. Progetto fan-made non ufficiale. Il sito distribuisce patch, non file ROM: usa solo copie legali.</p>
+  </footer>
+</main>
+<div class="credits">By Mancussso</div>
+<script>
+  // La pagina resta bloccata finché non viene caricata e verificata la patch.
+  const DEFINITIVA_ENABLED = false;
+  if (DEFINITIVA_ENABLED) {
+    document.getElementById('not-ready').hidden = true;
+    document.getElementById('patch-content').hidden = false;
+    const scripts = ['../maintenance.js', '../patch-list.js', '../patcher.js'];
+    scripts.forEach(src => {
+      const script = document.createElement('script');
+      script.src = src;
+      script.defer = true;
+      document.body.append(script);
+    });
+  }
+</script>
+</body>
+</html>
