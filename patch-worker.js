@@ -159,7 +159,8 @@ async function applyXdelta(source, patch, progress, expectedSourceCrc32, expecte
     progress('Verifica compatibilità della ROM…', 18);
     const actual = crc32(source, percent => progress('Verifica compatibilità della ROM…', 18 + Math.floor(percent * 0.12)), 0, 100);
     if (actual !== expected) {
-      throw new Error(`ROM non compatibile: questa patch richiede ${expectedSourceName || 'la versione originale prevista'} (CRC32: ${expectedSourceCrc32.toLowerCase()}).`);
+      const actualSourceCrc32 = actual.toString(16).padStart(8, '0');
+      throw new Error(`ROM non compatibile: questa patch richiede ${expectedSourceName || 'la versione originale prevista'} (CRC32: ${expectedSourceCrc32.toLowerCase()}). Hai caricato una ROM con CRC32: ${actualSourceCrc32}.`);
     }
   }
   progress('Caricamento del decoder xdelta…', 30);
