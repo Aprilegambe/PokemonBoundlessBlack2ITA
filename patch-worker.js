@@ -188,6 +188,11 @@ async function loadVcdiffDecoder() {
 
 async function applyXdelta(source, patch, progress, expectedSourceCrc32, expectedSourceName, expectedTargetCrc32) {
   if (patch.length < 5 || patch[0] !== 0xd6 || patch[1] !== 0xc3 || patch[2] !== 0xc4) throw new Error('Il file selezionato non è una patch xdelta/VCDIFF valida.');
+
+  // Start loading the decoder while the source ROM CRC32 is calculated.
+  // The decoder response is cached by the browser for subsequent applications.
+  const decoderPromise = loadVcdiffDecoder();
+
   if (expectedSourceCrc32) {
     const expected = Number.parseInt(expectedSourceCrc32, 16);
     if (!/^[0-9a-f]{8}$/i.test(expectedSourceCrc32) || !Number.isInteger(expected)) {
@@ -201,7 +206,7 @@ async function applyXdelta(source, patch, progress, expectedSourceCrc32, expecte
     }
   }
   progress('Caricamento del decoder xdelta…', 30);
-  await loadVcdiffDecoder();
+  await decoderPromise;
   const sourceFile = new BinFile(source);
   const patchFile = new BinFile(patch);
   self.romFile = sourceFile; // VCDIFF implementation reads the source from this worker-global.
