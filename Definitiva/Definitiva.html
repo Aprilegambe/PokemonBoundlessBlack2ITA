@@ -108,7 +108,7 @@
     scripts.forEach(src => {
       const script = document.createElement('script');
       script.src = src;
-      script.defer = true;
+      script.async = false;
       document.body.append(script);
     });
   }
