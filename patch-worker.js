@@ -174,9 +174,9 @@ async function loadVcdiffDecoder() {
   }
   if (!response.ok) throw new Error(`Impossibile caricare il decoder xdelta (${response.status}).`);
   let script = await response.text();
-  const progressMarker = "\\n\\t\\t\\t}\\n\\t\\t}\\n\\n\\t\\tif(validate && winHeader.adler32";
+  const progressMarker = "\n\t\t\t}\n\t\t}\n\n\t\tif(validate && winHeader.adler32";
   if (!script.includes(progressMarker)) throw new Error('La versione del decoder xdelta non è compatibile con il monitoraggio del progresso.');
-  script = script.replace(progressMarker, "\\n\\t\\t\\t}\\n\\n\\t\\t\\t// Report real VCDIFF output progress while decoding.\\n\\t\\t\\tvar processedBytes = targetWindowPosition + addRunDataIndex;\\n\\t\\t\\tif (self.__vcdiffProgress && (processedBytes - progressReportedBytes >= 1024 * 1024 || processedBytes >= newFileSize)) {\\n\\t\\t\\t\\tprogressReportedBytes = processedBytes;\\n\\t\\t\\t\\tself.__vcdiffProgress(newFileSize ? Math.min(100, (processedBytes / newFileSize) * 100) : 100);\\n\\t\\t\\t}\\n\\t\\t}\\n\\n\\t\\tif(validate && winHeader.adler32");
+  script = script.replace(progressMarker, "\n\t\t\t}\n\n\t\t\t// Report real VCDIFF output progress while decoding.\n\t\t\tvar processedBytes = targetWindowPosition + addRunDataIndex;\n\t\t\tif (self.__vcdiffProgress && (processedBytes - progressReportedBytes >= 1024 * 1024 || processedBytes >= newFileSize)) {\n\t\t\t\tprogressReportedBytes = processedBytes;\n\t\t\t\tself.__vcdiffProgress(newFileSize ? Math.min(100, (processedBytes / newFileSize) * 100) : 100);\n\t\t\t}\n\t\t}\n\n\t\tif(validate && winHeader.adler32");
   const scriptUrl = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
   try {
     // importScripts rejects a cross-origin URL in classic workers. Fetch the
