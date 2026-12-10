@@ -83,10 +83,14 @@
     updateProgress('Lettura ROM…', 5);
 
     try {
-      const sourceBuffer = await selected.arrayBuffer();
       const format = button.dataset.format || (/\.xdelta3?$/i.test(button.dataset.patch) ? 'xdelta' : 'bps');
-      updateProgress(format === 'xdelta' ? 'Caricamento patch xdelta…' : 'Caricamento patch BPS…', 15);
-      const response = await fetch(new URL(button.dataset.patch, document.baseURI), { cache: 'force-cache' });
+      updateProgress(format === 'xdelta' ? 'Lettura ROM e caricamento patch xdelta…' : 'Lettura ROM e caricamento patch BPS…', 15);
+      // Read the selected ROM while downloading the patch instead of waiting
+      // for each operation sequentially.
+      const [sourceBuffer, response] = await Promise.all([
+        selected.arrayBuffer(),
+        fetch(new URL(button.dataset.patch, document.baseURI), { cache: 'force-cache' })
+      ]);
       if (!response.ok) throw new Error(`Impossibile caricare la patch (${response.status}).`);
       const patchBuffer = await response.arrayBuffer();
       updateProgress('Verifica e applicazione patch…', 20);
