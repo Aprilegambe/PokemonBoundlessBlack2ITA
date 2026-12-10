@@ -26,7 +26,7 @@
   <nav class="quick-nav" aria-label="Navigazione tra le pagine">
     <a class="home-link" href="../index.html">← Home</a>
     <a href="../TraduzioneIta/TraduzioneIta.html">Traduzione ITA</a>
-    <a href="../index.html">Tutte le patch</a>
+    <a href="../index.html#patch-sections">Tutte le patch</a>
     <a href="../tutorial.html" target="_blank" rel="noopener noreferrer">▶ Tutorial ↗</a>
   </nav>
   <section class="hero">
@@ -99,19 +99,12 @@
 </main>
 <div class="credits">By Mancussso</div>
 <script>
-  // La pagina resta bloccata finché non viene caricata e verificata la patch.
-  const DEFINITIVA_ENABLED = true;
-  if (DEFINITIVA_ENABLED) {
-    document.getElementById('not-ready').hidden = true;
-    document.getElementById('patch-content').hidden = false;
-    const scripts = ['../maintenance.js', '../patch-list.js', '../patcher.js'];
-    scripts.forEach(src => {
-      const script = document.createElement('script');
-      script.src = src;
-      script.async = false;
-      document.body.append(script);
-    });
-  }
+  // La patch Definitiva è stata caricata: abilita la pagina e il sistema di applicazione.
+  document.getElementById('not-ready').hidden = true;
+  document.getElementById('patch-content').hidden = false;
 </script>
+<script src="../maintenance.js" defer></script>
+<script src="../patch-list.js" defer></script>
+<script src="../patcher.js" defer></script>
 </body>
 </html>
