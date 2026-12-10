@@ -173,7 +173,10 @@ async function loadVcdiffDecoder() {
     throw new Error('Impossibile scaricare il decoder xdelta. Controlla la connessione e riprova.');
   }
   if (!response.ok) throw new Error(`Impossibile caricare il decoder xdelta (${response.status}).`);
-  const script = await response.text();
+  let script = await response.text();
+  const progressMarker = "\\n\\t\\t\\t}\\n\\t\\t}\\n\\n\\t\\tif(validate && winHeader.adler32";
+  if (!script.includes(progressMarker)) throw new Error('La versione del decoder xdelta non è compatibile con il monitoraggio del progresso.');
+  script = script.replace(progressMarker, "\\n\\t\\t\\t}\\n\\n\\t\\t\\t// Report real VCDIFF output progress while decoding.\\n\\t\\t\\tvar processedBytes = targetWindowPosition + addRunDataIndex;\\n\\t\\t\\tif (self.__vcdiffProgress && (processedBytes - progressReportedBytes >= 1024 * 1024 || processedBytes >= newFileSize)) {\\n\\t\\t\\t\\tprogressReportedBytes = processedBytes;\\n\\t\\t\\t\\tself.__vcdiffProgress(newFileSize ? Math.min(100, (processedBytes / newFileSize) * 100) : 100);\\n\\t\\t\\t}\\n\\t\\t}\\n\\n\\t\\tif(validate && winHeader.adler32");
   const scriptUrl = URL.createObjectURL(new Blob([script], { type: 'text/javascript' }));
   try {
     // importScripts rejects a cross-origin URL in classic workers. Fetch the
@@ -211,8 +214,14 @@ async function applyXdelta(source, patch, progress, expectedSourceCrc32, expecte
   const sourceFile = new BinFile(source);
   const patchFile = new BinFile(patch);
   self.romFile = sourceFile; // VCDIFF implementation reads the source from this worker-global.
-  progress('Applicazione patch xdelta nel worker…', 35);
-  const output = VCDIFF.fromFile(patchFile).apply(sourceFile, false);
+  progress('Applicazione patch xdelta…', 35);
+  self.__vcdiffProgress = percent => progress('Applicazione patch xdelta…', 35 + Math.floor(percent * 0.53));
+  let output;
+  try {
+    output = VCDIFF.fromFile(patchFile).apply(sourceFile, false);
+  } finally {
+    self.__vcdiffProgress = null;
+  }
   if (!output || !output._u8array || output._u8array.byteLength > maxSize) throw new Error('La ROM risultante supera il limite consentito o non è valida.');
   const outputBytes = new Uint8Array(output._u8array);
   if (expectedTargetCrc32) {
