@@ -108,8 +108,6 @@
       if (status) {
         const patchLabels = {
           'TraduzioneIta': 'Traduzione italiana',
-          'QoL': 'QoL',
-          'QoL+IncontriVisibili': 'QoL + Incontri Visibili',
           'Definitiva': 'Definitiva'
         };
         const patchLabel = patchLabels[folder] || 'Patch';
