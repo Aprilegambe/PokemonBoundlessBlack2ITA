@@ -1,27 +1,64 @@
 'use strict';
 const maxSize = 512 * 1024 * 1024;
 
-function crcTable() {
-  const table = new Uint32Array(256);
+function crcTables() {
+  const tables = Array.from({ length: 8 }, () => new Uint32Array(256));
   for (let n = 0; n < 256; n++) {
     let value = n;
     for (let bit = 0; bit < 8; bit++) value = (value >>> 1) ^ ((value & 1) ? 0xedb88320 : 0);
-    table[n] = value >>> 0;
+    tables[0][n] = value >>> 0;
   }
-  return table;
+  for (let slice = 1; slice < 8; slice++) {
+    const previous = tables[slice - 1];
+    for (let n = 0; n < 256; n++) {
+      const value = previous[n];
+      tables[slice][n] = ((value >>> 8) ^ tables[0][value & 0xff]) >>> 0;
+    }
+  }
+  return tables;
 }
-const CRC_TABLE = crcTable();
+const CRC_TABLES = crcTables();
 
-// Keep the standard byte-at-a-time CRC-32 calculation used by BPS. The previous
-// slicing-by-8 optimization produced incorrect checksums for some patch data.
+// CRC-32 IEEE, slicing-by-8: processes eight bytes per iteration while
+// preserving the standard result used by xdelta and BPS checksums.
 function crc32(bytes, onProgress, progressStart, progressSpan) {
   let crc = 0xffffffff;
+  let i = 0;
+  const length = bytes.length;
   const reportEvery = 16 * 1024 * 1024;
   let nextReport = reportEvery;
-  for (let i = 0; i < bytes.length; i++) {
-    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ bytes[i]) & 0xff];
-    if (onProgress && i + 1 >= nextReport) {
-      onProgress(progressStart + Math.floor(((i + 1) / bytes.length) * progressSpan));
+  const t0 = CRC_TABLES[0], t1 = CRC_TABLES[1], t2 = CRC_TABLES[2], t3 = CRC_TABLES[3];
+  const t4 = CRC_TABLES[4], t5 = CRC_TABLES[5], t6 = CRC_TABLES[6], t7 = CRC_TABLES[7];
+
+  while (i + 8 <= length) {
+    const mixed = (crc ^ (
+      bytes[i] |
+      (bytes[i + 1] << 8) |
+      (bytes[i + 2] << 16) |
+      (bytes[i + 3] << 24)
+    )) >>> 0;
+    crc = (
+      t7[mixed & 0xff] ^
+      t6[(mixed >>> 8) & 0xff] ^
+      t5[(mixed >>> 16) & 0xff] ^
+      t4[mixed >>> 24] ^
+      t3[bytes[i + 4]] ^
+      t2[bytes[i + 5]] ^
+      t1[bytes[i + 6]] ^
+      t0[bytes[i + 7]]
+    ) >>> 0;
+    i += 8;
+    if (onProgress && i >= nextReport) {
+      onProgress(progressStart + Math.floor((i / length) * progressSpan));
+      nextReport += reportEvery;
+    }
+  }
+
+  while (i < length) {
+    crc = (crc >>> 8) ^ t0[(crc ^ bytes[i]) & 0xff];
+    i++;
+    if (onProgress && i >= nextReport) {
+      onProgress(progressStart + Math.floor((i / length) * progressSpan));
       nextReport += reportEvery;
     }
   }
