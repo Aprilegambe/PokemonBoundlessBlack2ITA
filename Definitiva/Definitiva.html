@@ -57,14 +57,14 @@
     <div class="icon" aria-hidden="true">🛠️</div>
     <div class="eyebrow">Non ancora disponibile</div>
     <h2>Stiamo preparando la patch</h2>
-    <p>La patch non è ancora stata caricata. La sezione changelog è già consultabile, mentre l’applicazione e il download saranno attivati dopo il caricamento della patch.</p>
+    <p>La patch è disponibile. Applica questa versione alla ROM italiana pulita indicata qui sotto.</p>
   </section>
 
   <section id="patch-content" hidden>
     <section class="card">
       <aside class="notice">
         <b>Prima di iniziare</b>
-        <p>Questa patch deve essere applicata alla versione italiana pulita di Boundless Black 2 v1.0.9. Seleziona la ROM qui sotto: il file rimane sul tuo dispositivo durante tutta l'elaborazione.</p>
+        <p>Usa la ROM italiana pulita di Boundless Black 2 v1.0.9 con CRC32 4cf04346. Il risultato deve avere CRC32 82711f4b. Seleziona la ROM qui sotto; il file rimane sul tuo dispositivo durante tutta l'elaborazione.</p>
       </aside>
       <label class="drop" for="rom">
         <input id="rom" type="file" accept=".nds,application/octet-stream">
@@ -73,7 +73,7 @@
         <span>File .nds · la ROM resta sul tuo dispositivo</span>
       </label>
       <p id="selected" class="selected" aria-live="polite"></p>
-      <button id="patchBtn" class="primary" type="button" data-format="xdelta" data-source-crc32="f86ce5d1" data-source-name="Boundless Black 2 ITA v1.0.9 pulita" data-patch-folder="Definitiva" data-patch="" data-suffix="_Definitiva" disabled>Applica patch Definitiva</button>
+      <button id="patchBtn" class="primary" type="button" data-format="xdelta" data-source-crc32="4cf04346" data-target-crc32="82711f4b" data-source-name="Boundless Black 2 ITA v1.0.9 tradotta pulita" data-patch-folder="Definitiva" data-patch="" data-suffix="_Definitiva" disabled>Applica patch Definitiva</button>
       <p id="patchListStatus" class="status" role="status" aria-live="polite">Ricerca automatica della patch…</p>
       <p id="status" class="status" role="alert" aria-live="assertive"></p>
       <div id="progressWrap" class="progress-wrap" style="display:none" aria-live="polite">
@@ -100,7 +100,7 @@
 <div class="credits">By Mancussso</div>
 <script>
   // La pagina resta bloccata finché non viene caricata e verificata la patch.
-  const DEFINITIVA_ENABLED = false;
+  const DEFINITIVA_ENABLED = true;
   if (DEFINITIVA_ENABLED) {
     document.getElementById('not-ready').hidden = true;
     document.getElementById('patch-content').hidden = false;
