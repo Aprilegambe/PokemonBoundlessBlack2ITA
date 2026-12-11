@@ -22,7 +22,7 @@
     if (compact) {
       const digits = compact[1];
       return digits.length === 4
-        ? `${digits[0]}.${digits.slice(1, 3)}.${digits[3]}`
+        ? `${digits[0]}.${digits[1]}.${digits.slice(2)}`
         : `${digits[0]}.${digits[1]}.${digits[2]}`;
     }
     const dotted = name.match(/v?([0-9]+[.][0-9]+(?:[.][0-9]+)?)/i);
