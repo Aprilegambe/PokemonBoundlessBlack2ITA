@@ -4,7 +4,7 @@
   // MODALITÀ MANUTENZIONE:
   // false = sito operativo
   // true  = pagine delle patch temporaneamente bloccate
-  const MAINTENANCE_MODE = false;
+  const MAINTENANCE_MODE = true;
 
   if (!MAINTENANCE_MODE) return;
 
