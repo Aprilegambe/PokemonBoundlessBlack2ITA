@@ -18,10 +18,12 @@
   const extension = format === 'xdelta' ? /[.]xdelta3?$/i : /[.]bps$/i;
   const versionTextOf = name => {
     // BB2_109_... significa versione 1.0.9; BB2_110_... significa 1.1.0.
-    const compact = name.match(/^bb2_([0-9]{3})(?:_|[.]|-)/i);
+    const compact = name.match(/^bb2_([0-9]{3,4})(?:_|[.]|-)/i);
     if (compact) {
       const digits = compact[1];
-      return `${digits[0]}.${digits[1]}.${digits[2]}`;
+      return digits.length === 4
+        ? `${digits[0]}.${digits.slice(1, 3)}.${digits[3]}`
+        : `${digits[0]}.${digits[1]}.${digits[2]}`;
     }
     const dotted = name.match(/v?([0-9]+[.][0-9]+(?:[.][0-9]+)?)/i);
     return dotted ? dotted[1] : null;
