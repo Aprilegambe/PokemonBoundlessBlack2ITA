@@ -85,20 +85,23 @@ function readSigned(bytes, state, limit) {
   return value & 1 ? -magnitude : magnitude;
 }
 
-function applyBps(source, patch, progress) {
+function applyBps(source, patch, progress, expectedSourceCrc32, expectedTargetCrc32) {
   if (patch.length < 16 || patch[0] !== 66 || patch[1] !== 80 || patch[2] !== 83 || patch[3] !== 49) throw new Error('Il file selezionato non è una patch BPS valida.');
   const view = new DataView(patch.buffer, patch.byteOffset, patch.byteLength);
   const end = patch.length - 12;
   const expectedSource = view.getUint32(end, true);
   const expectedTarget = view.getUint32(end + 4, true);
   const expectedPatch = view.getUint32(end + 8, true);
+  if (expectedSourceCrc32 && expectedSource.toString(16).padStart(8, '0') !== expectedSourceCrc32.toLowerCase()) throw new Error('Il CRC32 sorgente configurato nel sito non coincide con quello contenuto nella patch BPS.');
+  if (expectedTargetCrc32 && expectedTarget.toString(16).padStart(8, '0') !== expectedTargetCrc32.toLowerCase()) throw new Error('Il CRC32 finale configurato nel sito non coincide con quello contenuto nella patch BPS.');
   if (crc32(patch.subarray(0, patch.length - 4)) !== expectedPatch) throw new Error('La verifica CRC32 della patch non è riuscita.');
   const state = { i: 4 };
   const sourceSize = readVarint(patch, state, end);
   const targetSize = readVarint(patch, state, end);
   const metadataSize = readVarint(patch, state, end);
   if (sourceSize !== source.length) throw new Error('Dimensione ROM non compatibile con questa patch.');
-  if (crc32(source, percent => progress('Verifica della ROM…', 20 + Math.floor(percent * 0.35)), 0, 100) !== expectedSource) throw new Error('ROM non compatibile: controlla la versione e le patch già applicate.');
+  const actualSource = crc32(source, percent => progress('Verifica della ROM…', 20 + Math.floor(percent * 0.35)), 0, 100);
+  if (actualSource !== expectedSource) throw new Error(`ROM non compatibile: CRC32 ${actualSource.toString(16).padStart(8, '0')}, atteso ${expectedSource.toString(16).padStart(8, '0')}.`);
   if (targetSize > maxSize || state.i + metadataSize > end) throw new Error('Dimensioni o metadati della patch non validi.');
   state.i += metadataSize;
   const target = new Uint8Array(targetSize);
@@ -138,7 +141,8 @@ function applyBps(source, patch, progress) {
     }
   }
   if (state.i !== end) throw new Error('La patch contiene dati inattesi.');
-  if (crc32(target, percent => progress('Verifica della ROM patchata…', 90 + Math.floor(percent * 0.08)), 0, 100) !== expectedTarget) throw new Error('La ROM risultante non supera il controllo CRC32.');
+  const actualTarget = crc32(target, percent => progress('Verifica della ROM patchata…', 90 + Math.floor(percent * 0.08)), 0, 100);
+  if (actualTarget !== expectedTarget) throw new Error(`La ROM risultante non supera il controllo CRC32: ottenuto ${actualTarget.toString(16).padStart(8, '0')}, atteso ${expectedTarget.toString(16).padStart(8, '0')}.`);
   return target;
 }
 
@@ -256,7 +260,7 @@ self.onmessage = async event => {
     const patch = new Uint8Array(event.data.patch);
     const progress = (text, percent) => self.postMessage({ type: 'progress', text, percent: Math.min(percent, 98) });
     const format = event.data.format || 'bps';
-    const output = format === 'xdelta' ? await applyXdelta(source, patch, progress, event.data.sourceCrc32, event.data.sourceName, event.data.targetCrc32) : applyBps(source, patch, progress);
+    const output = format === 'xdelta' ? await applyXdelta(source, patch, progress, event.data.sourceCrc32, event.data.sourceName, event.data.targetCrc32) : applyBps(source, patch, progress, event.data.sourceCrc32, event.data.targetCrc32);
     self.postMessage({ type: 'done', buffer: output.buffer }, [output.buffer]);
   } catch (error) {
     self.postMessage({ type: 'error', message: error instanceof Error ? error.message : 'Errore durante l’applicazione della patch.' });
