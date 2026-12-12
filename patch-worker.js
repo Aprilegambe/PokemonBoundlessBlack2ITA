@@ -85,7 +85,7 @@ function readSigned(bytes, state, limit) {
   return value & 1 ? -magnitude : magnitude;
 }
 
-function applyBps(source, patch, progress, expectedSourceCrc32, expectedTargetCrc32) {
+function applyBps(source, patch, progress, expectedSourceCrc32, expectedSourceName, expectedTargetCrc32) {
   if (patch.length < 16 || patch[0] !== 66 || patch[1] !== 80 || patch[2] !== 83 || patch[3] !== 49) throw new Error('Il file selezionato non è una patch BPS valida.');
   const view = new DataView(patch.buffer, patch.byteOffset, patch.byteLength);
   const end = patch.length - 12;
@@ -101,7 +101,7 @@ function applyBps(source, patch, progress, expectedSourceCrc32, expectedTargetCr
   const metadataSize = readVarint(patch, state, end);
   if (sourceSize !== source.length) throw new Error('Dimensione ROM non compatibile con questa patch.');
   const actualSource = crc32(source, percent => progress('Verifica della ROM…', 20 + Math.floor(percent * 0.35)), 0, 100);
-  if (actualSource !== expectedSource) throw new Error(`ROM non compatibile: CRC32 ${actualSource.toString(16).padStart(8, '0')}, atteso ${expectedSource.toString(16).padStart(8, '0')}.`);
+  if (actualSource !== expectedSource) throw new Error(`ROM non compatibile: questa patch richiede ${expectedSourceName || 'la versione originale prevista'} (CRC32: ${expectedSourceCrc32 || expectedSource.toString(16).padStart(8, '0')}). Hai caricato una ROM con CRC32: ${actualSource.toString(16).padStart(8, '0')}.`);
   if (targetSize > maxSize || state.i + metadataSize > end) throw new Error('Dimensioni o metadati della patch non validi.');
   state.i += metadataSize;
   const target = new Uint8Array(targetSize);
